@@ -4,7 +4,7 @@ O plugin funciona como um sistema com ciclo de versões: chamado, alteração, r
 
 ## 1. Entrada: chamado
 
-- Toda mudança começa por um chamado no sistema de chamados da equipe de desenvolvimento.
+- Toda mudança começa por um chamado no sistema de chamados da equipe de desenvolvimento: https://desk.auvo.com.br/
 - O próprio plugin gera o texto do chamado (skill `essentjus-melhoria`) quando o MCP não atende um pedido, quando uma ferramenta falha ou quando uma automação local se mostra útil para todos.
 - Tipos: nova função, correção, ajuste nas instruções, script/ferramenta.
 - Mudanças que exigem nova ferramenta ou parâmetro no servidor MCP do EssentJus são encaminhadas também ao time do EssentJus; o plugin só é atualizado depois que o servidor publicar a mudança.
@@ -32,16 +32,16 @@ O plugin funciona como um sistema com ciclo de versões: chamado, alteração, r
    - "teste a conexão com o EssentJus";
    - um pedido de consulta da área alterada;
    - para mudanças em gravação: até a prévia, sem confirmar.
-3. Abra o pull request com o número do chamado e o resultado dos testes. Outra pessoa da equipe aprova.
+3. Abra o pull request com o número do chamado e o resultado dos testes. Outra pessoa do time essent aprova (a `main` exige 1 aprovação, inclusive para administradores, e uma nova aprovação após novo push).
 
 ## 4. Publicação
 
-1. Faça o merge em `main`.
-2. Crie a tag `v<versão>` e a release no GitHub com o arquivo `dist/essentjus-<versão>.plugin` anexado e as notas do CHANGELOG.
-3. Avise os colaboradores com: versão, o que mudou e o arquivo para instalar.
+1. Faça o merge em `main`. A sincronização automática da organização no Claude publica a versão para os colaboradores; confira em Organization settings > Plugins & skills > Marketplaces que o último sync foi concluído.
+2. Crie a tag `v<versão>` e a release no GitHub com o arquivo `dist/essentjus-<versão>.plugin` anexado e as notas do CHANGELOG (cópia para instalação manual).
+3. Avise os colaboradores com a versão e o que mudou.
 4. Responda o chamado com a versão em que a mudança entrou.
 
 ## 5. Instalação pelos colaboradores
 
-- Instalam o novo `.plugin` por cima do anterior. As mudanças valem em conversas novas.
+- Recebem a nova versão pela organização no Claude, sem reinstalar. As mudanças valem em conversas novas.
 - Não editam os arquivos instalados. Ajustes locais se perdem na próxima versão.

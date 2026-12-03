@@ -17,11 +17,15 @@ O plugin traz instruções (skills). A conexão com o EssentJus é o conector MC
 
 ## Para colaboradores: instalar
 
-1. Baixe o arquivo `essentjus-<versão>.plugin` da última release deste repositório (ou receba da equipe de desenvolvimento).
-2. Abra o arquivo no Claude e confirme a instalação.
-3. Numa conversa nova, peça "configure o EssentJus" e siga os passos para adicionar o conector com o seu token.
+O plugin é distribuído pela organização Essent no Claude (Organization settings > Plugins & skills, sincronizado com este repositório). Colaboradores não precisam de acesso ao GitHub.
 
-Quem tem acesso a este repositório no GitHub e usa o Claude Code também pode adicionar o marketplace: `/plugin marketplace add Grupo-Essent/prestacao-contas-plugin-claude` e depois `/plugin install essentjus@prestacao-contas`.
+1. O plugin aparece instalado em Customize (Personalizar) > Plugins (ou em Discover/Descobrir, conforme a disponibilidade definida pelo administrador).
+2. Numa conversa nova, peça "configure o EssentJus" e siga os passos para adicionar o conector com o seu token.
+3. Peça "teste a conexão com o EssentJus".
+
+Sem a organização, o arquivo `essentjus-<versão>.plugin` de cada release continua disponível para instalação manual.
+
+Desenvolvedores com acesso a este repositório também podem usar no Claude Code: `/plugin marketplace add Grupo-Essent/prestacao-contas-plugin-claude` e `/plugin install essentjus@prestacao-contas`.
 
 ## Para a equipe de desenvolvimento: atualizar
 
@@ -33,6 +37,12 @@ scripts/empacotar.sh
 git tag v<versão> && git push --tags
 gh release create v<versão> dist/essentjus-<versão>.plugin --notes-file <notas>
 ```
+
+## Sincronização com o Claude
+
+- A organização no Claude acompanha a branch padrão (`main`) com sincronização automática: cada PR aprovado e mesclado publica a nova versão para todos.
+- A `main` é protegida: só recebe mudanças por PR com 1 aprovação de outra pessoa com escrita (time essent), inclusive para administradores.
+- Requisitos do repositório para a sincronização: continuar privado, listar plugins por caminho relativo (`./plugins/...`) e não ter pasta `bin/` na raiz de um plugin.
 
 ## Regras que o plugin aplica
 

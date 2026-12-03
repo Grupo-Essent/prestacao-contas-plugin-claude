@@ -22,7 +22,7 @@ Instruções para o Claude trabalhar com o EssentJus de forma correta e segura. 
 
 ## Instalação (cada colaborador, uma vez)
 
-1. **Instale o plugin**: abra o arquivo `essentjus.plugin` no Claude e confirme a instalação.
+1. **Plugin**: ele é distribuído pela organização no Claude e já aparece instalado em Customize (Personalizar) > Plugins. Se não aparecer, procure "essentjus" em Customize (Personalizar) > Plugins > Discover (Descobrir) ou peça ao administrador.
 2. **Conecte o EssentJus**: numa conversa nova, peça "configure o EssentJus". O Claude conduz os passos. Resumo:
    - No EssentJus, abra Usuários > Acesso à API e ao MCP e copie o **seu** token.
    - Adicione o conector personalizado: nome `essentjus`, URL `https://app.essentjus.com.br/mcp`, Authentication **No sign-in**, header `authorization` com valor `Bearer <seu token>`, marcado como Required.
@@ -39,6 +39,7 @@ O plugin não contém token nem senha. Cada pessoa usa o próprio token, que fic
 
 | Versão | Data | Mudanças |
 | --- | --- | --- |
+| 0.3.2 | 03/12/2026 | Link do sistema de chamados (desk.auvo.com.br) na skill de melhoria; distribuição pela organização no Claude |
 | 0.3.1 | 03/12/2026 | Referência ao repositório oficial do plugin |
 | 0.3.0 | 03/12/2026 | Skill de automação local para economizar tokens (só arquivos, sem API e sem token); orientação de exportar em vez de paginar |
 | 0.2.0 | 03/12/2026 | MCP como canal preferencial, sem navegador por conta própria; skill de solicitação de melhoria; proibição de ajustes locais |
@@ -48,4 +49,4 @@ Servidor MCP: https://app.essentjus.com.br/mcp (35 ferramentas em 03/12/2026).
 
 ## Atualizações
 
-Instale sempre a versão mais recente distribuída pela equipe de desenvolvimento. O código oficial fica no repositório privado Grupo-Essent/prestacao-contas-plugin-claude. Não altere os arquivos do plugin no seu computador: mudanças locais se perdem na próxima atualização e deixam o comportamento diferente do restante da equipe.
+As atualizações chegam pela organização no Claude a cada mudança aprovada no repositório. O código oficial fica no repositório privado Grupo-Essent/prestacao-contas-plugin-claude. Não altere os arquivos do plugin no seu computador: mudanças locais se perdem na próxima atualização e deixam o comportamento diferente do restante da equipe.

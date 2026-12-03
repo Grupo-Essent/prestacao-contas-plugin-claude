@@ -4,6 +4,7 @@ Formato: versão semântica (MAJOR.MINOR.PATCH). A versão de `plugins/essentjus
 
 | Versão | Data | Mudanças |
 | --- | --- | --- |
+| 0.3.2 | 03/12/2026 | Link do sistema de chamados (https://desk.auvo.com.br/) na skill essentjus-melhoria; instalação e atualização pela organização no Claude |
 | 0.3.1 | 03/12/2026 | Repositório oficial criado (Grupo-Essent/prestacao-contas-plugin-claude); marketplace `prestacao-contas`; script de empacotamento |
 | 0.3.0 | 03/12/2026 | Skill essentjus-automacao (scripts locais só para arquivos, sem API e sem token); seção de economia de tokens |
 | 0.2.0 | 03/12/2026 | MCP como canal preferencial, sem navegador por conta própria; skill essentjus-melhoria; proibição de ajustes locais |
