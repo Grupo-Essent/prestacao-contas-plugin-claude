@@ -1,0 +1,51 @@
+# Plugin EssentJus para o Claude
+
+Instruções para o Claude trabalhar com o EssentJus de forma correta e segura. Funciona no Claude Desktop e no Claude na web.
+
+## O que o plugin faz
+
+| Skill | Quando é usada |
+| --- | --- |
+| essentjus-uso | Em todo pedido que envolve o EssentJus: identifica a entidade, usa as ferramentas em vez de responder de memória, cita a base de conhecimento, nunca grava sem prévia e confirmação, protege o token |
+| essentjus-configurar | Para conectar, testar e resolver problemas (401, entidade não encontrada, respostas cortadas, ferramentas ausentes) |
+| essentjus-revisao-prestacao | Revisão somente leitura de uma entidade: totais, pendências, comprovação, auditoria e conciliação, com relatório |
+| essentjus-lancamento | Lançar ou corrigir despesa e receita com prévia, confirmação explícita e anexo de comprovante |
+| essentjus-automacao | Identifica tarefas repetitivas e cria scripts locais (Python ou shell) que processam exportações e planilhas sem gastar tokens; nunca acessam o EssentJus nem usam o token |
+| essentjus-melhoria | Quando o MCP não resolve um pedido, prepara o texto do chamado de melhoria para a equipe de desenvolvimento |
+
+## Como o plugin trabalha
+
+- O Claude resolve tudo pelo MCP do EssentJus. Não abre navegador nem controla a tela para fazer o que o MCP não faz, a não ser que você peça explicitamente depois de ser avisado.
+- Quando um pedido não é possível pelo MCP, o Claude explica o limite, indica onde fazer na tela e sugere um chamado de melhoria.
+- Tarefas repetitivas com arquivos (exportações, planilhas, relatórios) podem virar script local, criado com sua autorização, para economizar tokens. Scripts não acessam o EssentJus nem usam o token.
+- Melhorias que tocam o EssentJus não são feitas no computador de ninguém. O chamado vai para a equipe de desenvolvimento pelo sistema de chamados; a equipe altera o repositório do plugin e publica uma nova versão para todos.
+
+## Instalação (cada colaborador, uma vez)
+
+1. **Instale o plugin**: abra o arquivo `essentjus.plugin` no Claude e confirme a instalação.
+2. **Conecte o EssentJus**: numa conversa nova, peça "configure o EssentJus". O Claude conduz os passos. Resumo:
+   - No EssentJus, abra Usuários > Acesso à API e ao MCP e copie o **seu** token.
+   - Adicione o conector personalizado: nome `essentjus`, URL `https://app.essentjus.com.br/mcp`, Authentication **No sign-in**, header `authorization` com valor `Bearer <seu token>`, marcado como Required.
+3. **Teste**: peça "teste a conexão com o EssentJus".
+
+O plugin não contém token nem senha. Cada pessoa usa o próprio token, que fica guardado no conector da sua conta Claude.
+
+## Segurança
+
+- Nunca cole o token no chat, em e-mail, print ou planilha. Se vazar, gere um novo token no EssentJus (o anterior para de valer) e atualize o conector.
+- O Claude só grava lançamentos depois de mostrar a prévia e receber sua confirmação.
+
+## Versões
+
+| Versão | Data | Mudanças |
+| --- | --- | --- |
+| 0.3.1 | 03/12/2026 | Referência ao repositório oficial do plugin |
+| 0.3.0 | 03/12/2026 | Skill de automação local para economizar tokens (só arquivos, sem API e sem token); orientação de exportar em vez de paginar |
+| 0.2.0 | 03/12/2026 | MCP como canal preferencial, sem navegador por conta própria; skill de solicitação de melhoria; proibição de ajustes locais |
+| 0.1.0 | 03/12/2026 | Primeira versão: uso, configuração, revisão da prestação de contas e lançamento |
+
+Servidor MCP: https://app.essentjus.com.br/mcp (35 ferramentas em 03/12/2026).
+
+## Atualizações
+
+Instale sempre a versão mais recente distribuída pela equipe de desenvolvimento. O código oficial fica no repositório privado Grupo-Essent/prestacao-contas-plugin-claude. Não altere os arquivos do plugin no seu computador: mudanças locais se perdem na próxima atualização e deixam o comportamento diferente do restante da equipe.

@@ -1,0 +1,10 @@
+# Changelog
+
+Formato: versão semântica (MAJOR.MINOR.PATCH). A versão de `plugins/essentjus/.claude-plugin/plugin.json` e de `.claude-plugin/marketplace.json` deve ser a mesma da linha mais recente.
+
+| Versão | Data | Mudanças |
+| --- | --- | --- |
+| 0.3.1 | 03/12/2026 | Repositório oficial criado (Grupo-Essent/prestacao-contas-plugin-claude); marketplace `prestacao-contas`; script de empacotamento |
+| 0.3.0 | 03/12/2026 | Skill essentjus-automacao (scripts locais só para arquivos, sem API e sem token); seção de economia de tokens |
+| 0.2.0 | 03/12/2026 | MCP como canal preferencial, sem navegador por conta própria; skill essentjus-melhoria; proibição de ajustes locais |
+| 0.1.0 | 03/12/2026 | Primeira versão: uso e segurança, configuração e diagnóstico, revisão da prestação de contas, lançamento |

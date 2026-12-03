@@ -1,0 +1,17 @@
+{
+  "name": "prestacao-contas",
+  "owner": {
+    "name": "Grupo Essent"
+  },
+  "metadata": {
+    "description": "Plugins do Claude para a prestação de contas eleitoral com o EssentJus."
+  },
+  "plugins": [
+    {
+      "name": "essentjus",
+      "source": "./plugins/essentjus",
+      "description": "Instruções para usar o EssentJus no Claude: consulta e gravação segura pelo MCP, configuração do conector, revisão da prestação de contas, lançamentos, melhorias e automação local.",
+      "version": "0.3.1"
+    }
+  ]
+}
