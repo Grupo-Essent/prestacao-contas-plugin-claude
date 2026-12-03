@@ -4,11 +4,18 @@ LICENÇA DE USO RESTRITO E CONFIDENCIAL
 
 Este repositório e todo o seu conteúdo (código, instruções, documentação e
 arquivos gerados a partir dele, incluindo os pacotes .plugin) são de
-propriedade do Grupo Essent e têm caráter confidencial.
+propriedade do Grupo Essent.
 
-1. Acesso. O acesso é restrito a pessoas expressamente autorizadas pelos
-   administradores da organização Grupo-Essent no GitHub. A existência de
-   acesso técnico não implica autorização.
+O repositório é publicamente visível apenas para permitir a instalação do
+plugin pelos colaboradores autorizados. A visibilidade pública não concede
+nenhuma licença: ver ou baixar o conteúdo não autoriza usá-lo, copiá-lo,
+modificá-lo ou redistribuí-lo.
+
+1. Autorização. Só podem usar o plugin e contribuir com o repositório as
+   pessoas expressamente autorizadas pelo Grupo Essent. Alterações na branch
+   principal são restritas aos membros autorizados da organização Grupo-Essent
+   no GitHub. A possibilidade técnica de acessar o conteúdo não implica
+   autorização.
 
 2. Uso permitido. Pessoas autorizadas podem usar, instalar e modificar o
    conteúdo exclusivamente para as atividades do Grupo Essent e da Essent Jus,
@@ -16,8 +23,8 @@ propriedade do Grupo Essent e têm caráter confidencial.
 
 3. Vedações. Sem autorização prévia e por escrito do Grupo Essent, é proibido:
    copiar, publicar, distribuir, sublicenciar, vender ou divulgar este
-   conteúdo, no todo ou em parte, a terceiros; tornar este repositório ou suas
-   cópias públicos; e usar o conteúdo para outros fins.
+   conteúdo, no todo ou em parte, a terceiros; manter cópias ou forks para
+   uso próprio; e usar o conteúdo para outros fins.
 
 4. Encerramento. A autorização termina quando a pessoa deixa de colaborar com
    o Grupo Essent ou quando os administradores a revogam. Cópias locais devem

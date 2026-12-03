@@ -1,12 +1,12 @@
 # Segurança
 
-Este repositório é **privado e de acesso restrito**. Só acessa quem foi autorizado pelos administradores da organização Grupo-Essent no GitHub. Veja também o `LICENSE`.
+Este repositório é **público para leitura**, para que os colaboradores instalem o plugin pela URL, mas o uso é restrito a pessoas autorizadas (veja o `LICENSE`). Só membros autorizados da organização Grupo-Essent alteram a branch principal. Tudo o que entra aqui fica visível para qualquer pessoa na internet.
 
 ## Controles ativos
 
 | Controle | Situação |
 | --- | --- |
-| Visibilidade | Privado; colaboradores recebem apenas o arquivo `.plugin` de cada release |
+| Visibilidade | Público para leitura; Issues e Wiki desligados; pedidos e problemas só pelo desk |
 | Verificação em duas etapas | Obrigatória na organização, só com métodos seguros (app autenticador, passkey, chave de segurança ou app do GitHub) |
 | Proteção da `main` | Ruleset: mudanças só por pull request. PRs de outros desenvolvedores, inclusive administradores da organização, precisam de 1 aprovação; os mantenedores do plugin (time `mantenedores-plugin-claude`) mesclam os próprios PRs sem aprovação. Push direto, push forçado e exclusão da branch são bloqueados para todos |
 | Varredura de segredos | Ativa, com bloqueio de push (push protection) |
@@ -19,7 +19,7 @@ Este repositório é **privado e de acesso restrito**. Só acessa quem foi autor
 - Ids reais de entidades ou lançamentos usados em testes.
 - Scripts que chamem a API do EssentJus ou leiam o token.
 
-Se a varredura de segredos bloquear um push, não force a passagem: remova o dado do commit e fale com um administrador.
+Se a varredura de segredos bloquear um push, não force a passagem: remova o dado do commit e fale com um administrador. Como o repositório é público, qualquer segredo enviado deve ser tratado como vazado, mesmo que removido logo em seguida.
 
 ## Como reportar um problema de segurança
 
@@ -27,7 +27,7 @@ Se a varredura de segredos bloquear um push, não force a passagem: remova o dad
 2. Descreva o que aconteceu, quando e o que foi exposto, sem copiar o segredo ou o dado pessoal no chamado.
 3. Avise um administrador da organização Grupo-Essent pelo canal interno.
 
-Não registre problemas de segurança em issues, pull requests ou comentários.
+Não registre problemas de segurança em pull requests ou comentários: eles são públicos.
 
 ## Resposta a incidentes
 

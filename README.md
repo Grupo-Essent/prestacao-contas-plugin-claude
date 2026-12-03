@@ -17,16 +17,19 @@ O plugin traz instruções (skills). A conexão com o EssentJus é o conector MC
 
 ## Para colaboradores: instalar e atualizar
 
-O plugin é distribuído como arquivo. Colaboradores não precisam de acesso ao GitHub.
+Não é preciso conta no GitHub.
 
-1. Receba da equipe de desenvolvimento o arquivo `essentjus-<versão>.plugin` da versão atual.
-2. No Claude Desktop, abra Customize (Personalizar) > Plugins, use a opção de enviar arquivo (upload) e selecione o arquivo.
-3. Numa tarefa nova do Cowork, peça "configure o EssentJus" e siga os passos para adicionar o conector com o seu token. Depois peça "teste a conexão com o EssentJus".
-4. A cada nova versão anunciada, instale o arquivo novo. Se o Claude não substituir a versão anterior, desinstale a antiga em Customize > Plugins antes.
+1. No Claude Desktop, abra Customize (Personalizar) > Plugins e escolha **Add marketplace**.
+2. Informe `Grupo-Essent/prestacao-contas-plugin-claude` (ou `https://github.com/Grupo-Essent/prestacao-contas-plugin-claude`).
+3. Instale o plugin **essentjus** que aparece na lista.
+4. Numa tarefa nova do Cowork, peça "configure o EssentJus" e siga os passos para adicionar o conector com o seu token. Depois peça "teste a conexão com o EssentJus".
+5. Quando a equipe anunciar uma versão nova, abra o marketplace em Customize > Plugins e clique em **Update**.
+
+Alternativa sem marketplace: baixe o arquivo `essentjus-<versão>.plugin` da release mais recente e envie em Customize > Plugins.
 
 O plugin funciona no Cowork e no Claude Code; não é usado no Chat. Não edite os arquivos instalados.
 
-Desenvolvedores com acesso a este repositório também podem usar no Claude Code: `/plugin marketplace add Grupo-Essent/prestacao-contas-plugin-claude` e `/plugin install essentjus@prestacao-contas`.
+No Claude Code: `/plugin marketplace add Grupo-Essent/prestacao-contas-plugin-claude` e `/plugin install essentjus@prestacao-contas`.
 
 ## Para a equipe de desenvolvimento: atualizar
 
@@ -41,14 +44,14 @@ gh release create v<versão> dist/essentjus-<versão>.plugin --notes-file <notas
 
 ## Distribuição
 
-- A fonte oficial de cada versão é a release do GitHub `v<versão>`, com o arquivo `essentjus-<versão>.plugin` anexado.
-- A equipe de desenvolvimento envia o arquivo aos colaboradores pelo canal interno e avisa o que mudou.
+- Os colaboradores instalam e atualizam pelo marketplace deste repositório (branch `main`). Cada versão mesclada fica disponível pelo botão **Update**.
+- Cada versão também é publicada como release `v<versão>`, com o arquivo `essentjus-<versão>.plugin` anexado, como alternativa.
 - A `main` é protegida por ruleset: só recebe mudanças por PR. PRs de outros desenvolvedores precisam de 1 aprovação; os mantenedores do plugin (time `mantenedores-plugin-claude`) mesclam os próprios PRs sem aprovação. Push direto, push forçado e exclusão da branch são bloqueados.
-- Plano individual no Claude não tem sincronização pela organização. Se a Essent passar a um plano Team ou Enterprise, o repositório já atende aos requisitos de sincronização (privado, plugin por caminho relativo, sem `bin/`).
+- Plano individual no Claude não tem sincronização pela organização. Se a Essent passar a um plano Team ou Enterprise, a sincronização pela organização exige repositório privado ou interno.
 
 ## Segurança e licença
 
-Repositório privado e de acesso restrito a pessoas autorizadas. Uso e distribuição regidos pelo `LICENSE` (uso restrito e confidencial). Controles, o que nunca pode ser enviado e como reportar problemas: `SECURITY.md`.
+Repositório público para leitura; uso restrito a pessoas autorizadas e alterações só por membros autorizados da organização. Uso e distribuição regidos pelo `LICENSE` (visibilidade pública não concede licença). Controles, o que nunca pode ser enviado e como reportar problemas: `SECURITY.md`.
 
 ## Regras que o plugin aplica
 

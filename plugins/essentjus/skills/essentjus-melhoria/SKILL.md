@@ -5,7 +5,7 @@ description: Prepara uma solicitação de melhoria do plugin ou do MCP do Essent
 
 # Solicitação de melhoria do plugin EssentJus
 
-O plugin evolui por atualizações oficiais. A equipe de desenvolvimento recebe as solicitações pelo sistema de chamados (https://desk.auvo.com.br/), faz a mudança no repositório do plugin (Grupo-Essent/prestacao-contas-plugin-claude, privado) e distribui uma nova versão a todos os colaboradores. Nenhuma melhoria é feita localmente.
+O plugin evolui por atualizações oficiais. A equipe de desenvolvimento recebe as solicitações pelo sistema de chamados (https://desk.auvo.com.br/), faz a mudança no repositório do plugin (Grupo-Essent/prestacao-contas-plugin-claude) e distribui uma nova versão a todos os colaboradores. Nenhuma melhoria é feita localmente.
 
 ## Quando sugerir
 
@@ -44,4 +44,4 @@ Depois do bloco, diga ao colaborador para registrar o chamado no sistema de cham
 
 ## Depois da atualização
 
-Quando a equipe aprova a mudança no repositório, publica uma nova versão e envia o arquivo `essentjus-<versão>.plugin` aos colaboradores. O colaborador instala o arquivo novo em Customize (Personalizar) > Plugins, no lugar do anterior. As regras novas passam a valer em tarefas novas.
+Quando a equipe aprova a mudança no repositório, publica uma nova versão e avisa os colaboradores. O colaborador atualiza pelo botão Update do marketplace em Customize (Personalizar) > Plugins. As regras novas passam a valer em tarefas novas.
