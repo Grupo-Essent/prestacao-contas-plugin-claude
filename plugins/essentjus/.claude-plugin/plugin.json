@@ -1,6 +1,6 @@
 {
   "name": "essentjus",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Instruções para usar o EssentJus no Claude: regras de consulta e gravação segura, configuração e diagnóstico do conector, revisão da prestação de contas, lançamento de despesas e receitas solicitação de melhorias e automação local para economizar tokens.",
   "author": {
     "name": "Essent Jus"
