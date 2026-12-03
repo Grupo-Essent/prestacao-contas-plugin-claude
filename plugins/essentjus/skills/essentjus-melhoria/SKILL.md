@@ -44,4 +44,4 @@ Depois do bloco, diga ao colaborador para registrar o chamado no sistema de cham
 
 ## Depois da atualização
 
-Quando a equipe aprova e mescla a mudança no repositório, a organização no Claude sincroniza a nova versão e ela chega aos colaboradores sem reinstalar. As regras novas passam a valer em conversas novas.
+Quando a equipe aprova a mudança no repositório, publica uma nova versão e envia o arquivo `essentjus-<versão>.plugin` aos colaboradores. O colaborador instala o arquivo novo em Customize (Personalizar) > Plugins, no lugar do anterior. As regras novas passam a valer em tarefas novas.

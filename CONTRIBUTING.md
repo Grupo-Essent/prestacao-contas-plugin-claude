@@ -36,12 +36,12 @@ O plugin funciona como um sistema com ciclo de versões: chamado, alteração, r
 
 ## 4. Publicação
 
-1. Faça o merge em `main`. A sincronização automática da organização no Claude publica a versão para os colaboradores; confira em Organization settings > Plugins & skills > Marketplaces que o último sync foi concluído.
-2. Crie a tag `v<versão>` e a release no GitHub com o arquivo `dist/essentjus-<versão>.plugin` anexado e as notas do CHANGELOG (cópia para instalação manual).
-3. Avise os colaboradores com a versão e o que mudou.
+1. Faça o merge em `main`.
+2. Na `main` atualizada, rode `scripts/empacotar.sh`, crie a tag `v<versão>` e a release no GitHub com o arquivo `dist/essentjus-<versão>.plugin` anexado e as notas do CHANGELOG.
+3. Envie o arquivo `essentjus-<versão>.plugin` aos colaboradores pelo canal interno, com a versão e o que mudou.
 4. Responda o chamado com a versão em que a mudança entrou.
 
 ## 5. Instalação pelos colaboradores
 
-- Recebem a nova versão pela organização no Claude, sem reinstalar. As mudanças valem em conversas novas.
+- Instalam o novo arquivo `.plugin` em Customize (Personalizar) > Plugins, no lugar do anterior. As mudanças valem em tarefas novas.
 - Não editam os arquivos instalados. Ajustes locais se perdem na próxima versão.

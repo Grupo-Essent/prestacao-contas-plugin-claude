@@ -15,15 +15,16 @@ O plugin traz instruções (skills). A conexão com o EssentJus é o conector MC
 | `CHANGELOG.md` | Histórico de versões |
 | `CONTRIBUTING.md` | Fluxo de chamado, alteração, versão e publicação |
 
-## Para colaboradores: instalar
+## Para colaboradores: instalar e atualizar
 
-O plugin é distribuído pela organização Essent no Claude (Organization settings > Plugins & skills, sincronizado com este repositório). Colaboradores não precisam de acesso ao GitHub.
+O plugin é distribuído como arquivo. Colaboradores não precisam de acesso ao GitHub.
 
-1. O plugin aparece instalado em Customize (Personalizar) > Plugins (ou em Discover/Descobrir, conforme a disponibilidade definida pelo administrador).
-2. Numa conversa nova, peça "configure o EssentJus" e siga os passos para adicionar o conector com o seu token.
-3. Peça "teste a conexão com o EssentJus".
+1. Receba da equipe de desenvolvimento o arquivo `essentjus-<versão>.plugin` da versão atual.
+2. No Claude Desktop, abra Customize (Personalizar) > Plugins, use a opção de enviar arquivo (upload) e selecione o arquivo.
+3. Numa tarefa nova do Cowork, peça "configure o EssentJus" e siga os passos para adicionar o conector com o seu token. Depois peça "teste a conexão com o EssentJus".
+4. A cada nova versão anunciada, instale o arquivo novo. Se o Claude não substituir a versão anterior, desinstale a antiga em Customize > Plugins antes.
 
-Sem a organização, o arquivo `essentjus-<versão>.plugin` de cada release continua disponível para instalação manual.
+O plugin funciona no Cowork e no Claude Code; não é usado no Chat. Não edite os arquivos instalados.
 
 Desenvolvedores com acesso a este repositório também podem usar no Claude Code: `/plugin marketplace add Grupo-Essent/prestacao-contas-plugin-claude` e `/plugin install essentjus@prestacao-contas`.
 
@@ -38,11 +39,12 @@ git tag v<versão> && git push --tags
 gh release create v<versão> dist/essentjus-<versão>.plugin --notes-file <notas>
 ```
 
-## Sincronização com o Claude
+## Distribuição
 
-- A organização no Claude acompanha a branch padrão (`main`) com sincronização automática: cada PR aprovado e mesclado publica a nova versão para todos.
+- A fonte oficial de cada versão é a release do GitHub `v<versão>`, com o arquivo `essentjus-<versão>.plugin` anexado.
+- A equipe de desenvolvimento envia o arquivo aos colaboradores pelo canal interno e avisa o que mudou.
 - A `main` é protegida: só recebe mudanças por PR com 1 aprovação de outra pessoa com escrita (time essent), inclusive para administradores.
-- Requisitos do repositório para a sincronização: continuar privado, listar plugins por caminho relativo (`./plugins/...`) e não ter pasta `bin/` na raiz de um plugin.
+- Plano individual no Claude não tem sincronização pela organização. Se a Essent passar a um plano Team ou Enterprise, o repositório já atende aos requisitos de sincronização (privado, plugin por caminho relativo, sem `bin/`).
 
 ## Regras que o plugin aplica
 
