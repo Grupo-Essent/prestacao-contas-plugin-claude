@@ -43,8 +43,12 @@ gh release create v<versão> dist/essentjus-<versão>.plugin --notes-file <notas
 
 - A fonte oficial de cada versão é a release do GitHub `v<versão>`, com o arquivo `essentjus-<versão>.plugin` anexado.
 - A equipe de desenvolvimento envia o arquivo aos colaboradores pelo canal interno e avisa o que mudou.
-- A `main` é protegida: só recebe mudanças por PR com 1 aprovação de outra pessoa com escrita (time essent), inclusive para administradores.
+- A `main` é protegida por ruleset: só recebe mudanças por PR. PRs de outros desenvolvedores precisam de 1 aprovação; os mantenedores do plugin (time `mantenedores-plugin-claude`) mesclam os próprios PRs sem aprovação. Push direto, push forçado e exclusão da branch são bloqueados.
 - Plano individual no Claude não tem sincronização pela organização. Se a Essent passar a um plano Team ou Enterprise, o repositório já atende aos requisitos de sincronização (privado, plugin por caminho relativo, sem `bin/`).
+
+## Segurança e licença
+
+Repositório privado e de acesso restrito a pessoas autorizadas. Uso e distribuição regidos pelo `LICENSE` (uso restrito e confidencial). Controles, o que nunca pode ser enviado e como reportar problemas: `SECURITY.md`.
 
 ## Regras que o plugin aplica
 

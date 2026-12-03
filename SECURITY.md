@@ -1,0 +1,43 @@
+# Segurança
+
+Este repositório é **privado e de acesso restrito**. Só acessa quem foi autorizado pelos administradores da organização Grupo-Essent no GitHub. Veja também o `LICENSE`.
+
+## Controles ativos
+
+| Controle | Situação |
+| --- | --- |
+| Visibilidade | Privado; colaboradores recebem apenas o arquivo `.plugin` de cada release |
+| Verificação em duas etapas | Obrigatória na organização, só com métodos seguros (app autenticador, passkey, chave de segurança ou app do GitHub) |
+| Proteção da `main` | Ruleset: mudanças só por pull request. PRs de outros desenvolvedores, inclusive administradores da organização, precisam de 1 aprovação; os mantenedores do plugin (time `mantenedores-plugin-claude`) mesclam os próprios PRs sem aprovação. Push direto, push forçado e exclusão da branch são bloqueados para todos |
+| Varredura de segredos | Ativa, com bloqueio de push (push protection) |
+| Conteúdo do plugin | Somente instruções; não contém token, senha, chave de API, dado de cliente nem script que acesse a API do EssentJus |
+
+## O que nunca pode entrar no repositório
+
+- Token de API do EssentJus, senhas, chaves, cookies ou arquivos `.env`.
+- CPF, CNPJ de pessoa física, dados bancários, valores ou documentos de clientes e candidatos, inclusive em exemplos e mensagens de commit.
+- Ids reais de entidades ou lançamentos usados em testes.
+- Scripts que chamem a API do EssentJus ou leiam o token.
+
+Se a varredura de segredos bloquear um push, não force a passagem: remova o dado do commit e fale com um administrador.
+
+## Como reportar um problema de segurança
+
+1. Abra um chamado em https://desk.auvo.com.br/ com o assunto iniciado por **[SEGURANÇA] Plugin EssentJus**.
+2. Descreva o que aconteceu, quando e o que foi exposto, sem copiar o segredo ou o dado pessoal no chamado.
+3. Avise um administrador da organização Grupo-Essent pelo canal interno.
+
+Não registre problemas de segurança em issues, pull requests ou comentários.
+
+## Resposta a incidentes
+
+| Situação | Ação imediata |
+| --- | --- |
+| Token do EssentJus exposto (chat, print, commit, e-mail) | O dono do token gera um novo em Acesso à API e ao MCP (o anterior deixa de valer) e atualiza o conector |
+| Segredo ou dado pessoal enviado ao repositório | Administrador remove o conteúdo, revoga o segredo na origem e avalia reescrever o histórico |
+| Conta com acesso comprometida ou pessoa que deixou a equipe | Administrador remove o acesso na organização e revisa os últimos PRs e releases |
+| Instrução maliciosa ou indevida no plugin | Não instalar a versão; publicar versão corrigida e avisar os colaboradores |
+
+## Versões com suporte
+
+Apenas a versão mais recente publicada em releases recebe correções.

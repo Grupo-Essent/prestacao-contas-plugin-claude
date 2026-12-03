@@ -32,7 +32,9 @@ O plugin funciona como um sistema com ciclo de versões: chamado, alteração, r
    - "teste a conexão com o EssentJus";
    - um pedido de consulta da área alterada;
    - para mudanças em gravação: até a prévia, sem confirmar.
-3. Abra o pull request com o número do chamado e o resultado dos testes. Outra pessoa do time essent aprova (a `main` exige 1 aprovação, inclusive para administradores, e uma nova aprovação após novo push).
+3. Abra o pull request com o número do chamado e o resultado dos testes.
+   - PR de outro desenvolvedor (inclusive administradores da organização): precisa de 1 aprovação de um mantenedor ou de outra pessoa com escrita; novo push depois da aprovação exige nova aprovação.
+   - PR de mantenedor do plugin (time `mantenedores-plugin-claude`): o próprio mantenedor mescla depois da verificação, sem aprovação.
 
 ## 4. Publicação
 
