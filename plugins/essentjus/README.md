@@ -24,7 +24,7 @@ Instruções para o Claude trabalhar com o EssentJus de forma correta e segura. 
 
 1. **Instale o plugin**: no Claude Desktop, abra Customize (Personalizar) > Plugins, escolha **Add marketplace**, informe `Grupo-Essent/prestacao-contas-plugin-claude` e instale o **essentjus**. O plugin funciona no Cowork e no Claude Code; não é usado no Chat.
 2. **Conecte o EssentJus**: numa tarefa nova do Cowork, peça "configure o EssentJus". O Claude conduz os passos. Resumo:
-   - No EssentJus, abra Usuários > Acesso à API e ao MCP e copie o **seu** token.
+   - No EssentJus, clique no seu nome (canto superior direito) para abrir a sua página de usuário e copie o **Token plugin claude**.
    - Adicione o conector personalizado: nome `essentjus`, URL `https://app.essentjus.com.br/mcp`, Authentication **No sign-in**, header `authorization` com valor `Bearer <seu token>`, marcado como Required.
 3. **Teste**: peça "teste a conexão com o EssentJus".
 
@@ -39,6 +39,7 @@ O plugin não contém token nem senha. Cada pessoa usa o próprio token, que fic
 
 | Versão | Data | Mudanças |
 | --- | --- | --- |
+| 0.3.4 | 03/12/2026 | Token do plugin = Token plugin claude da página de usuário |
 | 0.3.3 | 03/12/2026 | Instalação e atualização pelo marketplace público do repositório |
 | 0.3.2 | 03/12/2026 | Link do sistema de chamados (desk.auvo.com.br) na skill de melhoria; distribuição por arquivo .plugin de cada release |
 | 0.3.1 | 03/12/2026 | Referência ao repositório oficial do plugin |

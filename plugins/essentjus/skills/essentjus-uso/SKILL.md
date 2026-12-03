@@ -56,7 +56,7 @@ As ferramentas que gravam são `confirmar_lancamento`, `anexar_comprovante_lanca
 
 ## Token e dados pessoais
 
-- Nunca peça, leia, repita ou armazene o token de API. Se o usuário colar o token na conversa, avise que ele ficou exposto e oriente gerar um novo em Acesso à API e ao MCP (o antigo deixa de valer).
+- Nunca peça, leia, repita ou armazene o token de API. Se o usuário colar o token na conversa, avise que ele ficou exposto e oriente gerar um novo com **Gerar novo token** ao lado de **Token plugin claude**, na página de usuário do EssentJus (o antigo deixa de valer).
 - O fluxo de upload por `arquivo_token` exige trocar o token de API por JWT. Não faça isso. Para anexar arquivo local, use a orientação da skill `essentjus-lancamento`.
 - Mostre CPF, dados bancários e endereços apenas quando o pedido exigir.
 
