@@ -8,7 +8,7 @@ Este repositório é **privado e de acesso restrito**. Só acessa quem foi autor
 | --- | --- |
 | Visibilidade | Privado; colaboradores recebem apenas o arquivo `.plugin` de cada release |
 | Verificação em duas etapas | Obrigatória na organização, só com métodos seguros (app autenticador, passkey, chave de segurança ou app do GitHub) |
-| Proteção da `main` | Mudanças só por pull request com 1 aprovação de outra pessoa com escrita, inclusive para administradores; sem push forçado e sem exclusão da branch |
+| Proteção da `main` | Ruleset: mudanças só por pull request. PRs de outros desenvolvedores, inclusive administradores da organização, precisam de 1 aprovação; os mantenedores do plugin (time `mantenedores-plugin-claude`) mesclam os próprios PRs sem aprovação. Push direto, push forçado e exclusão da branch são bloqueados para todos |
 | Varredura de segredos | Ativa, com bloqueio de push (push protection) |
 | Conteúdo do plugin | Somente instruções; não contém token, senha, chave de API, dado de cliente nem script que acesse a API do EssentJus |
 

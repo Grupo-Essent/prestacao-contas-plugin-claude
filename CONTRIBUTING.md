@@ -4,7 +4,7 @@ O plugin funciona como um sistema com ciclo de versões: chamado, alteração, r
 
 ## 1. Entrada: chamado
 
-- Toda mudança começa por um chamado no sistema de chamados da equipe de desenvolvimento.
+- Toda mudança começa por um chamado no sistema de chamados da equipe de desenvolvimento: https://desk.auvo.com.br/
 - O próprio plugin gera o texto do chamado (skill `essentjus-melhoria`) quando o MCP não atende um pedido, quando uma ferramenta falha ou quando uma automação local se mostra útil para todos.
 - Tipos: nova função, correção, ajuste nas instruções, script/ferramenta.
 - Mudanças que exigem nova ferramenta ou parâmetro no servidor MCP do EssentJus são encaminhadas também ao time do EssentJus; o plugin só é atualizado depois que o servidor publicar a mudança.
@@ -32,16 +32,18 @@ O plugin funciona como um sistema com ciclo de versões: chamado, alteração, r
    - "teste a conexão com o EssentJus";
    - um pedido de consulta da área alterada;
    - para mudanças em gravação: até a prévia, sem confirmar.
-3. Abra o pull request com o número do chamado e o resultado dos testes. Outra pessoa da equipe aprova.
+3. Abra o pull request com o número do chamado e o resultado dos testes.
+   - PR de outro desenvolvedor (inclusive administradores da organização): precisa de 1 aprovação de um mantenedor ou de outra pessoa com escrita; novo push depois da aprovação exige nova aprovação.
+   - PR de mantenedor do plugin (time `mantenedores-plugin-claude`): o próprio mantenedor mescla depois da verificação, sem aprovação.
 
 ## 4. Publicação
 
 1. Faça o merge em `main`.
-2. Crie a tag `v<versão>` e a release no GitHub com o arquivo `dist/essentjus-<versão>.plugin` anexado e as notas do CHANGELOG.
-3. Avise os colaboradores com: versão, o que mudou e o arquivo para instalar.
+2. Na `main` atualizada, rode `scripts/empacotar.sh`, crie a tag `v<versão>` e a release no GitHub com o arquivo `dist/essentjus-<versão>.plugin` anexado e as notas do CHANGELOG.
+3. Envie o arquivo `essentjus-<versão>.plugin` aos colaboradores pelo canal interno, com a versão e o que mudou.
 4. Responda o chamado com a versão em que a mudança entrou.
 
 ## 5. Instalação pelos colaboradores
 
-- Instalam o novo `.plugin` por cima do anterior. As mudanças valem em conversas novas.
+- Instalam o novo arquivo `.plugin` em Customize (Personalizar) > Plugins, no lugar do anterior. As mudanças valem em tarefas novas.
 - Não editam os arquivos instalados. Ajustes locais se perdem na próxima versão.
