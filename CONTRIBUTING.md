@@ -24,6 +24,8 @@ O plugin funciona como um sistema com ciclo de versões: chamado, alteração, r
    - MINOR (0.x.0): nova skill, nova regra ou novo roteiro;
    - MAJOR (x.0.0): mudança que exige ação dos colaboradores (por exemplo, reconfigurar o conector).
 5. Registre a versão no `CHANGELOG.md` e no histórico do `plugins/essentjus/README.md`.
+6. Se a mudança altera o que o colaborador faz (instalação, uso, atualização), atualize `docs/manual-plugin-essentjus.md` (versão e data no subtítulo) e regenere o PDF:
+   `python3 scripts/gerar_manual_pdf.py docs/manual-plugin-essentjus.md <folha-timbrada-jus.docx> /tmp/manual.docx` e converta com `soffice --headless --convert-to pdf /tmp/manual.docx`, salvando em `docs/manual-plugin-essentjus.pdf`. A folha timbrada (.docx) fica fora do repositório, com a equipe; o PDF usa a fonte Blinker, que precisa estar instalada.
 
 ## 3. Revisão
 

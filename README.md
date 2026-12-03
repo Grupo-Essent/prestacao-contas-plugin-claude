@@ -12,10 +12,15 @@ O plugin traz instruções (skills). A conexão com o EssentJus é o conector MC
 | `plugins/essentjus/` | O plugin: manifesto, README e skills |
 | `plugins/essentjus/skills/` | essentjus-uso, essentjus-configurar, essentjus-revisao-prestacao, essentjus-lancamento, essentjus-melhoria, essentjus-automacao |
 | `scripts/empacotar.sh` | Confere versões e changelog, valida e gera `dist/essentjus-<versão>.plugin` |
+| `docs/manual-plugin-essentjus.pdf` | Manual do colaborador na folha timbrada da Essent Jus |
+| `docs/manual-plugin-essentjus.md` | Texto-fonte do manual |
+| `scripts/gerar_manual_pdf.py` | Gera o manual em DOCX/PDF sobre a folha timbrada |
 | `CHANGELOG.md` | Histórico de versões |
 | `CONTRIBUTING.md` | Fluxo de chamado, alteração, versão e publicação |
 
 ## Para colaboradores: instalar e atualizar
+
+**Manual do colaborador (PDF, folha timbrada):** [docs/manual-plugin-essentjus.pdf](docs/manual-plugin-essentjus.pdf). Texto-fonte: [docs/manual-plugin-essentjus.md](docs/manual-plugin-essentjus.md).
 
 Não é preciso conta no GitHub.
 
