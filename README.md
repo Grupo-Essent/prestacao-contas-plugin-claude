@@ -14,6 +14,7 @@ O plugin traz instruções (skills). A conexão com o EssentJus é o conector MC
 | `scripts/empacotar.sh` | Confere versões e changelog, valida e gera `dist/essentjus-<versão>.plugin` |
 | `docs/manual-plugin-essentjus.pdf` | Manual do colaborador na folha timbrada da Essent Jus |
 | `docs/manual-plugin-essentjus.md` | Texto-fonte do manual |
+| `docs/img/` | Imagens do manual (dados pessoais e token ocultados) |
 | `scripts/gerar_manual_pdf.py` | Gera o manual em DOCX/PDF sobre a folha timbrada |
 | `CHANGELOG.md` | Histórico de versões |
 | `CONTRIBUTING.md` | Fluxo de chamado, alteração, versão e publicação |

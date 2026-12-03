@@ -21,7 +21,7 @@ Regra fixa: nunca peça, leia, digite ou repita o token. Quem cola o token no fo
 
 Apresente estes passos numerados, um bloco só:
 
-1. No EssentJus, abra **Usuários > Acesso à API e ao MCP**: https://app.essentjus.com.br/usuarios/api_acesso (logado com o próprio usuário). Clique em **Copiar** ao lado de **Token**.
+1. No EssentJus, logado com o próprio usuário, clique no seu nome no canto superior direito para abrir a sua página de usuário (endereço `https://app.essentjus.com.br/usuarios/<ID do usuário>`). Clique em **Copiar** ao lado de **Token plugin claude**. Não use o **Token de Integração**. Avise que essa página mostra o token por inteiro: não compartilhar a tela nem tirar print dela.
 2. Abra o link de adição já preenchido: https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=essentjus&connectorUrl=https%3A%2F%2Fapp.essentjus.com.br%2Fmcp (ou, na mesma página do EssentJus, aba **Claude (app)**, botão **Abrir conectores do Claude**).
 3. Confira o nome `essentjus` e a URL `https://app.essentjus.com.br/mcp`.
 4. Em **Authentication**, marque **No sign-in**. Não use "Sign in now" nem "Sign in when needed".
@@ -41,11 +41,11 @@ Cada pessoa usa o próprio token. Nunca use o token de outro colaborador.
 | Sintoma | Causa provável | Orientação |
 | --- | --- | --- |
 | Ferramentas do EssentJus ausentes | Conector não adicionado ou desativado na conversa | Seção 2, ou ativar no menu de ferramentas e abrir conversa nova |
-| Erro 401 ou "não autorizado" | Token errado, sem "Bearer ", expirado, renovado ou usuário inativo | Copiar o token atual, editar o conector e trocar o valor do header `authorization` |
+| Erro 401 ou "não autorizado" | Token errado (por exemplo, o Token de Integração no lugar do Token plugin claude), sem "Bearer ", expirado, renovado ou usuário inativo | Copiar o **Token plugin claude** atual na página de usuário, editar o conector e trocar o valor do header `authorization` |
 | "Entidade não encontrada" | Entidade sem vínculo com o usuário | Pedir o vínculo ao administrador do EssentJus |
 | Resultado cortado, títulos embaralhados, aviso "items compressed ... Retrieve more: hash=" | Proxy de compressão de contexto no Claude Code (por exemplo Headroom em `ANTHROPIC_BASE_URL`) | Usar o EssentJus pelo conector do app Claude (não passa pelo proxy) ou abrir o Claude Code com `claude --settings '{"env":{"ANTHROPIC_BASE_URL":"https://api.anthropic.com"}}'` |
 | Ferramentas aparecem duas vezes | Conector e servidor local configurados juntos | Manter só o conector; remover o servidor local `essentjus` da configuração do Claude Desktop |
-| "Funcionou ontem e parou" | Alguém gerou novo token (o anterior deixa de valer) ou token venceu (validade de 2 anos) | Copiar o token atual e atualizar o header do conector |
+| "Funcionou ontem e parou" | Alguém clicou em Gerar novo token (o anterior deixa de valer) ou o token venceu | Copiar o **Token plugin claude** atual na página de usuário e atualizar o header do conector |
 | Gravação recusada por token de confirmação | Prévia vencida (15 minutos) ou já usada | Gerar nova prévia; ver skill `essentjus-lancamento` |
 
 ## 5. Claude Code no terminal (opcional)

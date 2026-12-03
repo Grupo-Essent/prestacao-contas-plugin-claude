@@ -1,11 +1,11 @@
 {
   "name": "essentjus",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Instruções para usar o EssentJus no Claude: regras de consulta e gravação segura, configuração e diagnóstico do conector, revisão da prestação de contas, lançamento de despesas e receitas solicitação de melhorias e automação local para economizar tokens.",
   "author": {
     "name": "Essent Jus"
   },
-  "homepage": "https://app.essentjus.com.br/usuarios/api_acesso",
+  "homepage": "https://github.com/Grupo-Essent/prestacao-contas-plugin-claude",
   "keywords": [
     "essentjus",
     "eleitoral",

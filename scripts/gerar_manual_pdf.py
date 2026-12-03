@@ -3,7 +3,7 @@
 
 Uso: python3 scripts/gerar_manual_pdf.py <manual.md> <folha-timbrada.docx> <saida.docx>
 Depois: soffice --headless --convert-to pdf <saida.docx>  (requer a fonte Blinker instalada).
-A folha timbrada (.docx) não fica no repositório.
+A folha timbrada (.docx) não fica no repositório. Imagens: ![legenda](caminho relativo ao .md).
 """
 import re
 import sys
@@ -37,6 +37,7 @@ def run(text, **kw):
 class Links:
     def __init__(self):
         self.items = []
+        self.images = []  # (rid, caminho, nome_media)
 
     def add(self, url):
         rid = f"rIdManualLink{len(self.items) + 1}"
@@ -85,6 +86,28 @@ def cell(content_xml, width, fill=None, header=False):
             f"{content_xml}</w:tc>")
 
 
+def image_para(path, caption, links, base_dir, width_cm=12.5):
+    import os
+    from PIL import Image
+    full = os.path.join(base_dir, path)
+    w, h = Image.open(full).size
+    cx = int(width_cm * 360000)
+    cy = int(cx * h / w)
+    n = len(links.images) + 1
+    rid, media = f"rIdManualImg{n}", f"manual-img{n}{os.path.splitext(path)[1]}"
+    links.images.append((rid, full, media))
+    drawing = (f'<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">'
+               f'<wp:extent cx="{cx}" cy="{cy}"/><wp:docPr id="{900 + n}" name="Imagem {n}" descr="{escape(caption)}"/>'
+               f'<wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr>'
+               f'<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+               f'<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="{900 + n}" name="{media}"/><pic:cNvPicPr/></pic:nvPicPr>'
+               f'<pic:blipFill><a:blip r:embed="{rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+               f'<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom>'
+               f'<a:ln w="9525"><a:solidFill><a:srgbClr val="C2CBDC"/></a:solidFill></a:ln></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>')
+    return (para(drawing, before=60, after=40, keep_next=True)
+            + para(run(caption, color="5A6785", sz=17), after=160))
+
+
 def table(rows, links, total=8504):
     widths = [int(total * 0.45), total - int(total * 0.45)]
     border = f'w:val="single" w:sz="4" w:space="0" w:color="C2CBDC"'
@@ -108,7 +131,7 @@ def table(rows, links, total=8504):
     return "".join(xml) + para("", after=60)
 
 
-def build_body(md, links):
+def build_body(md, links, base_dir="."):
     lines = md.splitlines()
     out, i, n_title = [], 0, 0
     while i < len(lines):
@@ -124,6 +147,9 @@ def build_body(md, links):
         elif ln.startswith("## "):
             out.append(para(run(ln[3:], bold=True, color=NAVY, sz=24, caps=True, spacing=10),
                             before=280, after=100, keep_next=True))
+        elif re.match(r"^!\[.*\]\(.+\)$", ln):
+            cap, path = re.match(r"^!\[(.*)\]\((.+)\)$", ln).groups()
+            out.append(image_para(path, cap, links, base_dir))
         elif ln.startswith("|"):
             rows = []
             while i < len(lines) and lines[i].startswith("|"):
@@ -156,7 +182,8 @@ def build_body(md, links):
 def main(md_path, template, out_path):
     md = open(md_path, encoding="utf-8").read()
     links = Links()
-    body = build_body(md, links)
+    import os
+    body = build_body(md, links, os.path.dirname(os.path.abspath(md_path)))
     zin = zipfile.ZipFile(template)
     files = {n: zin.read(n) for n in zin.namelist() if not n.endswith("/")}
     doc = files["word/document.xml"].decode("utf-8")
@@ -168,7 +195,15 @@ def main(md_path, template, out_path):
     extra = "".join(
         f'<Relationship Id="{rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" '
         f'Target="{escape(url)}" TargetMode="External"/>' for rid, url in links.items)
+    for rid, full, media in links.images:
+        extra += (f'<Relationship Id="{rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" '
+                  f'Target="media/{media}"/>')
+        files[f"word/media/{media}"] = open(full, "rb").read()
     files["word/_rels/document.xml.rels"] = rels.replace("</Relationships>", extra + "</Relationships>").encode("utf-8")
+    ct = files["[Content_Types].xml"].decode("utf-8")
+    if 'Extension="png"' not in ct:
+        ct = ct.replace("<Types ", "<Types ").replace("</Types>", '<Default Extension="png" ContentType="image/png"/></Types>')
+        files["[Content_Types].xml"] = ct.encode("utf-8")
     core = files.get("docProps/core.xml")
     if core:
         c = core.decode("utf-8")
