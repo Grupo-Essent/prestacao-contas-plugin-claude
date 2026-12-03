@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Gera o manual do plugin EssentJus (DOCX e PDF) sobre a folha timbrada da Essent Jus.
+
+Uso: python3 scripts/gerar_manual_pdf.py <manual.md> <folha-timbrada.docx> <saida.docx>
+Depois: soffice --headless --convert-to pdf <saida.docx>  (requer a fonte Blinker instalada).
+A folha timbrada (.docx) não fica no repositório.
+"""
+import re
+import sys
+import zipfile
+from xml.sax.saxutils import escape
+
+NAVY, PINK, GRAY, TEXT = "0C2D72", "EE2572", "F0F3F4", "1F2A44"
+FONT = "Blinker"
+BODY_SZ = 21  # meio-pontos: 10,5 pt
+
+
+def rpr(bold=False, color=TEXT, sz=BODY_SZ, caps=False, spacing=None, underline=False):
+    p = [f'<w:rFonts w:ascii="{FONT}" w:hAnsi="{FONT}" w:cs="{FONT}"/>']
+    if bold:
+        p.append("<w:b/><w:bCs/>")
+    if caps:
+        p.append("<w:caps/>")
+    p.append(f'<w:color w:val="{color}"/>')
+    if spacing:
+        p.append(f'<w:spacing w:val="{spacing}"/>')
+    p.append(f'<w:sz w:val="{sz}"/><w:szCs w:val="{sz}"/>')
+    if underline:
+        p.append('<w:u w:val="single"/>')
+    return "<w:rPr>" + "".join(p) + "</w:rPr>"
+
+
+def run(text, **kw):
+    return f'<w:r>{rpr(**kw)}<w:t xml:space="preserve">{escape(text)}</w:t></w:r>'
+
+
+class Links:
+    def __init__(self):
+        self.items = []
+
+    def add(self, url):
+        rid = f"rIdManualLink{len(self.items) + 1}"
+        self.items.append((rid, url))
+        return rid
+
+
+def inline(text, links, base_color=TEXT, sz=BODY_SZ, base_bold=False):
+    """Converte **negrito**, `código` e [texto](url) em runs."""
+    out = []
+    pattern = re.compile(r"(\*\*.+?\*\*|`.+?`|\[.+?\]\(.+?\))")
+    for part in pattern.split(text):
+        if not part:
+            continue
+        if part.startswith("**"):
+            out.append(run(part[2:-2], bold=True, color=NAVY, sz=sz))
+        elif part.startswith("`"):
+            out.append(run(part[1:-1], bold=True, color=PINK, sz=sz))
+        elif part.startswith("["):
+            label, url = re.match(r"\[(.+?)\]\((.+?)\)", part).groups()
+            rid = links.add(url)
+            out.append(f'<w:hyperlink r:id="{rid}">{run(label, color=PINK, sz=sz, underline=True)}</w:hyperlink>')
+        else:
+            out.append(run(part, color=base_color, sz=sz, bold=base_bold))
+    return "".join(out)
+
+
+def para(content, before=0, after=120, line=276, ind=None, keep_next=False, border_bottom=None, jc=None):
+    ppr = [f'<w:spacing w:before="{before}" w:after="{after}" w:line="{line}" w:lineRule="auto"/>']
+    if keep_next:
+        ppr.insert(0, "<w:keepNext/>")
+    if border_bottom:
+        ppr.append(f'<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="4" w:color="{border_bottom}"/></w:pBdr>')
+    if ind:
+        ppr.append(ind)
+    if jc:
+        ppr.append(f'<w:jc w:val="{jc}"/>')
+    return f"<w:p><w:pPr>{''.join(ppr)}</w:pPr>{content}</w:p>"
+
+
+def cell(content_xml, width, fill=None, header=False):
+    shd = f'<w:shd w:val="clear" w:color="auto" w:fill="{fill}"/>' if fill else ""
+    return (f'<w:tc><w:tcPr><w:tcW w:w="{width}" w:type="dxa"/>{shd}'
+            f'<w:tcMar><w:top w:w="80" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/>'
+            f'<w:left w:w="110" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tcMar></w:tcPr>'
+            f"{content_xml}</w:tc>")
+
+
+def table(rows, links, total=8504):
+    widths = [int(total * 0.45), total - int(total * 0.45)]
+    border = f'w:val="single" w:sz="4" w:space="0" w:color="C2CBDC"'
+    xml = [f'<w:tbl><w:tblPr><w:tblW w:w="{total}" w:type="dxa"/>'
+           f'<w:tblBorders><w:top {border}/><w:bottom {border}/><w:insideH {border}/></w:tblBorders>'
+           f'<w:tblLayout w:type="fixed"/><w:tblLook w:val="04A0" w:firstRow="1"/></w:tblPr>'
+           f'<w:tblGrid>{"".join(f"<w:gridCol w:w={chr(34)}{w}{chr(34)}/>" for w in widths)}</w:tblGrid>']
+    for i, r in enumerate(rows):
+        hdr = i == 0
+        trpr = "<w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>" if hdr else "<w:trPr><w:cantSplit/></w:trPr>"
+        cells = []
+        for j, txt in enumerate(r):
+            if hdr:
+                c = para(run(txt, bold=True, color="FFFFFF", sz=19), after=0, line=252)
+                cells.append(cell(c, widths[j], fill=NAVY))
+            else:
+                c = para(inline(txt, links, sz=19), after=0, line=252)
+                cells.append(cell(c, widths[j], fill="FFFFFF"))
+        xml.append(f"<w:tr>{trpr}{''.join(cells)}</w:tr>")
+    xml.append("</w:tbl>")
+    return "".join(xml) + para("", after=60)
+
+
+def build_body(md, links):
+    lines = md.splitlines()
+    out, i, n_title = [], 0, 0
+    while i < len(lines):
+        ln = lines[i].rstrip()
+        if not ln:
+            i += 1
+            continue
+        if ln.startswith("# "):
+            out.append(para(run(ln[2:], bold=True, color=NAVY, sz=40), before=0, after=60, line=240, keep_next=True))
+            n_title += 1
+        elif n_title == 1 and not out[-1:] == [] and i == 2:
+            out.append(para(run(ln, color=PINK, sz=20, bold=True), after=240, border_bottom=PINK))
+        elif ln.startswith("## "):
+            out.append(para(run(ln[3:], bold=True, color=NAVY, sz=24, caps=True, spacing=10),
+                            before=280, after=100, keep_next=True))
+        elif ln.startswith("|"):
+            rows = []
+            while i < len(lines) and lines[i].startswith("|"):
+                cells = [c.strip() for c in lines[i].strip().strip("|").split("|")]
+                if not all(re.fullmatch(r"-+", c) for c in cells):
+                    rows.append(cells)
+                i += 1
+            out.append(table(rows, links))
+            continue
+        elif re.match(r"^(\d+)\. ", ln) or ln.startswith("- "):
+            m = re.match(r"^(\d+)\. (.*)", ln)
+            if m:
+                marker, text = f"{m.group(1)}.", m.group(2)
+                mk = run(marker + "\t", bold=True, color=PINK)
+            else:
+                text = ln[2:]
+                if text.startswith("[ ] "):
+                    text = text[4:]
+                    mk = run("☐\t", color=PINK)
+                else:
+                    mk = run("–\t", bold=True, color=PINK)
+            ind = '<w:tabs><w:tab w:val="left" w:pos="397"/></w:tabs><w:ind w:left="397" w:hanging="397"/>'
+            out.append(para(mk + inline(text, links), after=80, ind=ind))
+        else:
+            out.append(para(inline(ln, links), after=140))
+        i += 1
+    return "".join(out)
+
+
+def main(md_path, template, out_path):
+    md = open(md_path, encoding="utf-8").read()
+    links = Links()
+    body = build_body(md, links)
+    zin = zipfile.ZipFile(template)
+    files = {n: zin.read(n) for n in zin.namelist() if not n.endswith("/")}
+    doc = files["word/document.xml"].decode("utf-8")
+    start = doc.index("<w:body>") + len("<w:body>")
+    sect = doc.rindex("<w:sectPr")
+    doc = doc[:start] + body + doc[sect:]
+    files["word/document.xml"] = doc.encode("utf-8")
+    rels = files["word/_rels/document.xml.rels"].decode("utf-8")
+    extra = "".join(
+        f'<Relationship Id="{rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" '
+        f'Target="{escape(url)}" TargetMode="External"/>' for rid, url in links.items)
+    files["word/_rels/document.xml.rels"] = rels.replace("</Relationships>", extra + "</Relationships>").encode("utf-8")
+    core = files.get("docProps/core.xml")
+    if core:
+        c = core.decode("utf-8")
+        c = re.sub(r"<dc:title>.*?</dc:title>", "", c)
+        c = c.replace("</cp:coreProperties>", "<dc:title>Manual do Plugin EssentJus no Claude</dc:title></cp:coreProperties>")
+        files["docProps/core.xml"] = c.encode("utf-8")
+    with zipfile.ZipFile(out_path, "w", zipfile.ZIP_DEFLATED) as z:
+        for n, data in files.items():
+            z.writestr(n, data)
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:4])
