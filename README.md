@@ -34,6 +34,10 @@ git tag v<versão> && git push --tags
 gh release create v<versão> dist/essentjus-<versão>.plugin --notes-file <notas>
 ```
 
+## Segurança e licença
+
+Repositório privado e de acesso restrito a pessoas autorizadas. Uso e distribuição regidos pelo `LICENSE` (uso restrito e confidencial). Controles, o que nunca pode ser enviado e como reportar problemas: `SECURITY.md`.
+
 ## Regras que o plugin aplica
 
 - MCP como canal preferencial; navegador só como opção explícita e desaconselhada.
