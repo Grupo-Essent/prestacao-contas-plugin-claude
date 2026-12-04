@@ -44,4 +44,4 @@ Depois do bloco, diga ao colaborador para registrar o chamado no sistema de cham
 
 ## Depois da atualização
 
-Quando a equipe aprova a mudança no repositório, publica uma nova versão e avisa os colaboradores. O colaborador atualiza pelo botão Update do marketplace em Customize (Personalizar) > Plugins. As regras novas passam a valer em tarefas novas.
+Quando a equipe aprova a mudança no repositório, publica uma nova versão e avisa os colaboradores. O colaborador atualiza em **Plugins**: **Verificar atualizações** no menu do marketplace `prestacao-contas-plugin-claude` e, na página do Essentjus, **Atualizar**. As regras novas passam a valer em tarefas novas.

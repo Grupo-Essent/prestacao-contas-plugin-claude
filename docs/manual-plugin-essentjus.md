@@ -1,6 +1,6 @@
 # Manual do Plugin EssentJus no Claude
 
-Instalação e uso · Plugin essentjus 0.3.4 · Atualizado em 04/12/2026
+Instalação e uso · Plugin essentjus 0.3.5 · Atualizado em 04/12/2026
 
 ## O que é o plugin
 
@@ -30,12 +30,16 @@ A instalação leva cerca de um minuto. Você só precisa do endereço do plugin
    ![Janela Adicionar marketplace com a opção Adicionar de um repositório indicada.](img/instalar-4.png "10")
 5. No campo **URL**, cole o endereço do plugin `Grupo-Essent/prestacao-contas-plugin-claude` e clique na opção que aparece com esse mesmo texto.
    ![Campo URL com o endereço do plugin digitado e a opção correspondente indicada.](img/instalar-5.png "9")
-6. Deixe **Sincronizar automaticamente** ligado e clique em **Sincronizar**. Assim as versões novas do plugin chegam sozinhas.
-   ![Janela com o endereço preenchido, Sincronizar automaticamente ligado e o botão Sincronizar indicado.](img/instalar-6.png "8.5")
-7. Na lista de plugins do marketplace **prestacao-contas**, encontre **essentjus** e clique em **Instalar**.
-   > **[PRINT 7 · img/instalar-7.png]** Lista do marketplace **prestacao-contas** com o plugin **essentjus** e o botão **Instalar** indicado.
-8. Confira na tela **Plugins** que o essentjus aparece em **Seus plugins**.
-   > **[PRINT 8 · img/instalar-8.png]** Tela **Plugins** com o **essentjus** em **Seus plugins**. Mostrar só os plugins da Essent Jus.
+6. Clique em **Sincronizar**.
+   ![Janela com o endereço preenchido e o botão Sincronizar indicado.](img/instalar-6.png "8.5")
+7. Se aparecer o aviso **Marketplace adicionado**, feche-o no **X**. A sincronização automática que ele oferece exige uma autorização extra e não é necessária: as versões novas são instaladas como explica a seção **Atualizar o plugin**.
+   ![Aviso Marketplace adicionado, que pode ser fechado no X.](img/instalar-7.png "6.5")
+8. Na tela **Plugins**, clique em **Essentjus**, que aparece com a origem `prestacao-contas-plugin-claude`.
+   ![Tela Plugins com o Essentjus indicado.](img/instalar-8.png "13")
+9. Na página do Essentjus, clique em **Adicionar**.
+   ![Página do plugin Essentjus com o botão Adicionar indicado.](img/instalar-9.png "13")
+10. Confira que o botão mudou para **Adicionado**. Pronto: o plugin está instalado.
+   ![Página do plugin Essentjus com a indicação Adicionado.](img/instalar-10.png "13")
 
 **Não conseguiu adicionar pelo endereço?** Peça à equipe o arquivo `essentjus-<versão>.plugin` e, na tela **Plugins**, use **Adicionar > Fazer upload de plugin**. Nesse caso, cada versão nova precisa ser instalada de novo pelo arquivo.
 
@@ -46,7 +50,7 @@ Depois de instalado, o próprio plugin conduz a conexão. Você só segue o que 
 1. No Claude Desktop, abra uma tarefa nova no **Cowork**.
 2. Escreva: **configure o EssentJus**.
 3. Siga os passos que o Claude apresentar. Quando ele pedir o token, abra o EssentJus, clique no seu nome no canto superior direito para abrir a sua página de usuário e clique em **Copiar** ao lado de **Token plugin claude**. Cole no formulário indicado pelo Claude.
-   > **[PRINT 9 · img/conectar-token.png]** Tarefa do Cowork com o formulário em que o Claude pede o token, campo vazio. Não capturar nenhum token preenchido.
+   > **[PRINT img/conectar-token.png]** Tarefa do Cowork com o formulário em que o Claude pede o token, campo vazio. Não capturar nenhum token preenchido.
 4. Quando terminar, abra outra tarefa nova e escreva: **teste a conexão com o EssentJus**. O Claude responde com um trecho da base de conhecimento e a lista das suas entidades.
 
 A sua página de usuário tem o endereço `app.essentjus.com.br/usuarios/<seu ID>`. Por exemplo, a do usuário de ID 10209 é `app.essentjus.com.br/usuarios/10209`. Use o **Token plugin claude**, e não o Token de Integração.
@@ -78,9 +82,13 @@ Para tarefas repetitivas com planilhas e exportações, o Claude pode propor um 
 
 ## Atualizar o plugin
 
-Com **Sincronizar automaticamente** ligado (passo 6 da instalação), as versões novas chegam sozinhas e valem nas tarefas abertas depois da atualização. Se a equipe pedir uma atualização imediata, abra **Plugins**, localize o marketplace **prestacao-contas** e use a opção de atualizar. Não edite os arquivos do plugin no seu computador.
+Quando a equipe avisar que saiu uma versão nova:
 
-> **[PRINT 10 · img/atualizar.png]** Tela **Plugins** com o marketplace **prestacao-contas** e a opção de atualizar indicada.
+1. Abra **Plugins** e, no menu do marketplace `prestacao-contas-plugin-claude`, escolha **Verificar atualizações**.
+   > **[PRINT img/atualizar-1.png]** Menu do marketplace `prestacao-contas-plugin-claude` com a opção **Verificar atualizações** indicada.
+2. Abra o **Essentjus** e clique em **Atualizar**, ao lado de **Adicionado**.
+
+A versão nova vale nas tarefas abertas depois da atualização. Não edite os arquivos do plugin no seu computador.
 
 ## Segurança
 
@@ -92,7 +100,7 @@ Com **Sincronizar automaticamente** ligado (passo 6 da instalação), as versõe
 
 | O que aconteceu | O que fazer |
 | --- | --- |
-| O essentjus não aparece depois de adicionar o endereço | Confira se colou `Grupo-Essent/prestacao-contas-plugin-claude` sem espaços e atualize o marketplace **prestacao-contas** em **Plugins** |
+| O Essentjus não aparece depois de adicionar o endereço | Confira se colou `Grupo-Essent/prestacao-contas-plugin-claude` sem espaços e use **Verificar atualizações** no menu do marketplace |
 | O Claude diz que não encontra o EssentJus | Na tarefa do Cowork, peça **configure o EssentJus** e siga os passos |
 | Aparece erro de autorização ou 401 | O token mudou ou expirou: copie o **Token plugin claude** atual na sua página de usuário e peça **configure o EssentJus** |
 | "Entidade não encontrada" | Seu usuário não tem vínculo com essa entidade: peça ao administrador do EssentJus |
@@ -102,4 +110,4 @@ Em qualquer outro problema, peça ao Claude: **diagnostique a conexão com o Ess
 
 ## Precisa de algo que o plugin não faz?
 
-Quando um pedido não puder ser atendido, o Claude explica o limite e oferece montar o texto de um chamado de melhoria. Registre o chamado em [desk.auvo.com.br](https://desk.auvo.com.br/). A equipe de desenvolvimento avalia, publica uma versão nova, que chega pela sincronização automática do plugin.
+Quando um pedido não puder ser atendido, o Claude explica o limite e oferece montar o texto de um chamado de melhoria. Registre o chamado em [desk.auvo.com.br](https://desk.auvo.com.br/). A equipe de desenvolvimento avalia, publica uma versão nova e avisa para você atualizar o plugin.
