@@ -84,7 +84,7 @@ def cell(content_xml, width, fill=None, header=False):
             f"{content_xml}</w:tc>")
 
 
-def image_para(path, caption, links, base_dir, width_cm=12.5):
+def image_para(path, caption, links, base_dir, width_cm=12.5, indent=0):
     import os
     from PIL import Image
     full = os.path.join(base_dir, path)
@@ -102,8 +102,9 @@ def image_para(path, caption, links, base_dir, width_cm=12.5):
                f'<pic:blipFill><a:blip r:embed="{rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
                f'<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom>'
                f'<a:ln w="9525"><a:solidFill><a:srgbClr val="C2CBDC"/></a:solidFill></a:ln></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>')
-    return (para(drawing, before=60, after=40, keep_next=True)
-            + para(run(caption, color="5A6785", sz=17), after=160))
+    ind = f'<w:ind w:left="{indent}"/>' if indent else None
+    return (para(drawing, before=60, after=40, keep_next=True, ind=ind)
+            + para(run(caption, color="5A6785", sz=17), after=160, ind=ind))
 
 
 def print_box(label, desc, links, indent=397, total=8504):
@@ -167,9 +168,13 @@ def build_body(md, links, base_dir="."):
             if out and "<w:keepNext/>" not in out[-1][:80]:
                 out[-1] = out[-1].replace("<w:pPr>", "<w:pPr><w:keepNext/>", 1)  # passo e print na mesma página
             out.append(print_box(label, desc, links, indent=397 if ln.startswith(" ") else 0))
-        elif re.match(r"^!\[.*\]\(.+\)$", ln):
-            cap, path = re.match(r"^!\[(.*)\]\((.+)\)$", ln).groups()
-            out.append(image_para(path, cap, links, base_dir))
+        elif re.match(r"^\s*!\[.*\]\(.+\)$", ln):
+            # ![legenda](img/arquivo.png "largura em cm"); recuo de 3 espaços = imagem dentro de um passo
+            if ln.startswith(" ") and out and "<w:keepNext/>" not in out[-1][:80]:
+                out[-1] = out[-1].replace("<w:pPr>", "<w:pPr><w:keepNext/>", 1)
+            cap, path, wcm = re.match(r'^\s*!\[(.*)\]\((\S+)(?: "([\d.]+)")?\)$', ln).groups()
+            out.append(image_para(path, cap, links, base_dir, width_cm=float(wcm or 12.5),
+                                  indent=397 if ln.startswith(" ") else 0))
         elif ln.startswith("|"):
             rows = []
             while i < len(lines) and lines[i].startswith("|"):
