@@ -1,6 +1,6 @@
 # Manual do Plugin EssentJus no Claude
 
-Instalação e uso · Plugin essentjus 0.3.4 · Atualizado em 03/12/2026
+Instalação e uso · Plugin essentjus 0.3.4 · Atualizado em 04/12/2026
 
 ## O que é o plugin
 
@@ -18,15 +18,20 @@ O token é pessoal. Não use o de outra pessoa e não o envie a ninguém.
 
 ## Instalar o plugin
 
-A instalação leva cerca de um minuto e não exige conta no GitHub.
+A instalação leva cerca de um minuto. Você só precisa do endereço do plugin, que já está neste manual.
 
 1. No Claude Desktop, abra **Customize (Personalizar)** na barra lateral e depois **Plugins**.
+   > **[PRINT 1 · img/instalar-1.png]** Claude Desktop com **Customize** destacado na barra lateral e a tela **Plugins** aberta. Ocultar nome, e-mail e conversas da barra lateral.
 2. Escolha **Add marketplace**.
-3. Digite `Grupo-Essent/prestacao-contas-plugin-claude` e confirme.
+   > **[PRINT 2 · img/instalar-2.png]** Tela **Plugins** com o botão **Add marketplace** destacado e a janela de endereço aberta, campo vazio.
+3. No campo de endereço, digite `Grupo-Essent/prestacao-contas-plugin-claude` e confirme.
+   > **[PRINT 3 · img/instalar-3.png]** Janela **Add marketplace** com `Grupo-Essent/prestacao-contas-plugin-claude` digitado e o botão de confirmar destacado.
 4. Na lista de plugins, encontre **essentjus** e clique em **Install**.
+   > **[PRINT 4 · img/instalar-4.png]** Lista do marketplace **prestacao-contas** com o plugin **essentjus** e o botão **Install** destacado.
 5. Confira em **Customize > Plugins** que o essentjus aparece como instalado.
+   > **[PRINT 5 · img/instalar-5.png]** **Customize > Plugins** com o **essentjus** marcado como instalado. Ocultar outros plugins que não sejam da Essent Jus.
 
-**Sem acesso ao marketplace?** Peça à equipe o arquivo `essentjus-<versão>.plugin` (ou baixe da [página de versões](https://github.com/Grupo-Essent/prestacao-contas-plugin-claude/releases/latest)) e use a opção de enviar arquivo em **Customize > Plugins**. Nesse caso, cada versão nova precisa ser instalada de novo pelo arquivo.
+**Não conseguiu adicionar pelo endereço?** Peça à equipe o arquivo `essentjus-<versão>.plugin` e use a opção de enviar arquivo em **Customize > Plugins**. Nesse caso, cada versão nova precisa ser instalada de novo pelo arquivo.
 
 ## Conectar ao EssentJus
 
@@ -35,6 +40,7 @@ Depois de instalado, o próprio plugin conduz a conexão. Você só segue o que 
 1. No Claude Desktop, abra uma tarefa nova no **Cowork**.
 2. Escreva: **configure o EssentJus**.
 3. Siga os passos que o Claude apresentar. Quando ele pedir o token, abra o EssentJus, clique no seu nome no canto superior direito para abrir a sua página de usuário e clique em **Copiar** ao lado de **Token plugin claude**. Cole no formulário indicado pelo Claude.
+   > **[PRINT 6 · img/conectar-token.png]** Tarefa do Cowork com o formulário em que o Claude pede o token, campo vazio. Não capturar nenhum token preenchido.
 4. Quando terminar, abra outra tarefa nova e escreva: **teste a conexão com o EssentJus**. O Claude responde com um trecho da base de conhecimento e a lista das suas entidades.
 
 A sua página de usuário tem o endereço `app.essentjus.com.br/usuarios/<seu ID>`. Por exemplo, a do usuário de ID 10209 é `app.essentjus.com.br/usuarios/10209`. Use o **Token plugin claude**, e não o Token de Integração.
@@ -68,6 +74,8 @@ Para tarefas repetitivas com planilhas e exportações, o Claude pode propor um 
 
 Quando a equipe anunciar uma versão nova, abra **Customize > Plugins**, selecione o marketplace **prestacao-contas** e clique em **Update**. A versão nova vale nas tarefas abertas depois da atualização. Não edite os arquivos do plugin no seu computador.
 
+> **[PRINT 7 · img/atualizar.png]** **Customize > Plugins** com o marketplace **prestacao-contas** selecionado e o botão **Update** destacado.
+
 ## Segurança
 
 - O token do EssentJus vale como senha. Não cole em chat, e-mail, print ou planilha.
@@ -78,7 +86,7 @@ Quando a equipe anunciar uma versão nova, abra **Customize > Plugins**, selecio
 
 | O que aconteceu | O que fazer |
 | --- | --- |
-| O essentjus não aparece depois de adicionar o marketplace | Confira se digitou `Grupo-Essent/prestacao-contas-plugin-claude` e tente **Update** no marketplace |
+| O essentjus não aparece depois de adicionar o endereço | Confira se digitou `Grupo-Essent/prestacao-contas-plugin-claude` sem espaços e clique em **Update** em **prestacao-contas** |
 | O Claude diz que não encontra o EssentJus | Na tarefa do Cowork, peça **configure o EssentJus** e siga os passos |
 | Aparece erro de autorização ou 401 | O token mudou ou expirou: copie o **Token plugin claude** atual na sua página de usuário e peça **configure o EssentJus** |
 | "Entidade não encontrada" | Seu usuário não tem vínculo com essa entidade: peça ao administrador do EssentJus |

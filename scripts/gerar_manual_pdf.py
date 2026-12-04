@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 """Gera o manual do plugin EssentJus (DOCX e PDF) sobre a folha timbrada da Essent Jus.
 
-Uso: python3 scripts/gerar_manual_pdf.py <manual.md> <folha-timbrada.docx> <saida.docx>
-Depois: soffice --headless --convert-to pdf <saida.docx>  (requer a fonte Blinker instalada).
-A folha timbrada (.docx) não fica no repositório. Imagens: ![legenda](caminho relativo ao .md).
+Uso: python3 gerar_manual.py <manual.md> <folha-timbrada.docx> <saida.docx>
 """
 import re
 import sys
@@ -108,6 +106,23 @@ def image_para(path, caption, links, base_dir, width_cm=12.5):
             + para(run(caption, color="5A6785", sz=17), after=160))
 
 
+def print_box(label, desc, links, indent=397, total=8504):
+    """Caixa tracejada que reserva o lugar de um print ainda não capturado."""
+    w = total - indent
+    dash = f'w:val="dashed" w:sz="12" w:space="0" w:color="{PINK}"'
+    content = (para(run("ESPAÇO RESERVADO PARA PRINT · " + label, bold=True, color=PINK, sz=17, spacing=6),
+                    after=60, line=240, jc="center")
+               + para(inline(desc, links, sz=18), after=0, line=252, jc="center"))
+    return (f'<w:tbl><w:tblPr><w:tblW w:w="{w}" w:type="dxa"/><w:tblInd w:w="{indent}" w:type="dxa"/>'
+            f'<w:tblBorders><w:top {dash}/><w:left {dash}/><w:bottom {dash}/><w:right {dash}/></w:tblBorders>'
+            f'<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="{w}"/></w:tblGrid>'
+            f'<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="1700" w:hRule="atLeast"/></w:trPr>'
+            f'<w:tc><w:tcPr><w:tcW w:w="{w}" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="F0F3F4"/>'
+            f'<w:tcMar><w:top w:w="160" w:type="dxa"/><w:bottom w:w="160" w:type="dxa"/>'
+            f'<w:left w:w="200" w:type="dxa"/><w:right w:w="200" w:type="dxa"/></w:tcMar><w:vAlign w:val="center"/></w:tcPr>'
+            f'{content}</w:tc></w:tr></w:tbl>' + para("", after=80, line=200))
+
+
 def table(rows, links, total=8504):
     widths = [int(total * 0.45), total - int(total * 0.45)]
     border = f'w:val="single" w:sz="4" w:space="0" w:color="C2CBDC"'
@@ -147,6 +162,11 @@ def build_body(md, links, base_dir="."):
         elif ln.startswith("## "):
             out.append(para(run(ln[3:], bold=True, color=NAVY, sz=24, caps=True, spacing=10),
                             before=280, after=100, keep_next=True))
+        elif re.match(r"^\s*> \*\*\[PRINT ", ln):
+            label, desc = re.match(r"^\s*> \*\*\[PRINT (.+?)\]\*\* (.*)$", ln).groups()
+            if out and "<w:keepNext/>" not in out[-1][:80]:
+                out[-1] = out[-1].replace("<w:pPr>", "<w:pPr><w:keepNext/>", 1)  # passo e print na mesma página
+            out.append(print_box(label, desc, links, indent=397 if ln.startswith(" ") else 0))
         elif re.match(r"^!\[.*\]\(.+\)$", ln):
             cap, path = re.match(r"^!\[(.*)\]\((.+)\)$", ln).groups()
             out.append(image_para(path, cap, links, base_dir))
