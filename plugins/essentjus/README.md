@@ -22,7 +22,7 @@ Instruções para o Claude trabalhar com o EssentJus de forma correta e segura. 
 
 ## Instalação (cada colaborador, uma vez)
 
-1. **Instale o plugin**: no Claude Desktop, abra Customize (Personalizar) > Plugins, escolha **Add marketplace**, informe `Grupo-Essent/prestacao-contas-plugin-claude` e instale o **essentjus**. O plugin funciona no Cowork e no Claude Code; não é usado no Chat.
+1. **Instale o plugin**: no Claude Desktop, abra **Plugins** na barra lateral > **Adicionar** > **Adicionar marketplace** > **Adicionar de um repositório**, informe `Grupo-Essent/prestacao-contas-plugin-claude`, clique em **Sincronizar** e, na página do **Essentjus**, clique em **Adicionar**. O plugin funciona no Cowork e no Claude Code; não é usado no Chat.
 2. **Conecte o EssentJus**: numa tarefa nova do Cowork, peça "configure o EssentJus". O Claude conduz os passos. Resumo:
    - No EssentJus, clique no seu nome (canto superior direito) para abrir a sua página de usuário e copie o **Token plugin claude**.
    - Adicione o conector personalizado: nome `essentjus`, URL `https://app.essentjus.com.br/mcp`, Authentication **No sign-in**, header `authorization` com valor `Bearer <seu token>`, marcado como Required.
@@ -39,6 +39,7 @@ O plugin não contém token nem senha. Cada pessoa usa o próprio token, que fic
 
 | Versão | Data | Mudanças |
 | --- | --- | --- |
+| 0.3.5 | 04/12/2026 | Instruções de instalação e atualização conforme a tela atual do Claude Desktop (Verificar atualizações + Atualizar) |
 | 0.3.4 | 03/12/2026 | Token do plugin = Token plugin claude da página de usuário |
 | 0.3.3 | 03/12/2026 | Instalação e atualização pelo marketplace público do repositório |
 | 0.3.2 | 03/12/2026 | Link do sistema de chamados (desk.auvo.com.br) na skill de melhoria; distribuição por arquivo .plugin de cada release |
@@ -51,4 +52,4 @@ Servidor MCP: https://app.essentjus.com.br/mcp (35 ferramentas em 03/12/2026).
 
 ## Atualizações
 
-Quando a equipe anunciar uma versão nova, clique em **Update** no marketplace em Customize > Plugins. O código oficial fica no repositório Grupo-Essent/prestacao-contas-plugin-claude. Não altere os arquivos do plugin no seu computador: mudanças locais se perdem na próxima atualização e deixam o comportamento diferente do restante da equipe.
+Quando a equipe anunciar uma versão nova, abra **Plugins**, use **Verificar atualizações** no menu do marketplace `prestacao-contas-plugin-claude` e clique em **Atualizar** na página do Essentjus. O código oficial fica no repositório Grupo-Essent/prestacao-contas-plugin-claude. Não altere os arquivos do plugin no seu computador: mudanças locais se perdem na próxima atualização e deixam o comportamento diferente do restante da equipe.

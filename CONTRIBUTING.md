@@ -43,11 +43,11 @@ O plugin funciona como um sistema com ciclo de versões: chamado, alteração, r
 
 1. Faça o merge em `main`.
 2. Na `main` atualizada, rode `scripts/empacotar.sh`, crie a tag `v<versão>` e a release no GitHub com o arquivo `dist/essentjus-<versão>.plugin` anexado e as notas do CHANGELOG.
-3. Avise os colaboradores pelo canal interno, com a versão e o que mudou, para clicarem em **Update** no marketplace (Customize > Plugins). Quem não usa o marketplace baixa o arquivo da release.
+3. Avise os colaboradores pelo canal interno, com a versão e o que mudou, para usarem **Verificar atualizações** no menu do marketplace e **Atualizar** na página do Essentjus (tela **Plugins**). Quem não usa o marketplace baixa o arquivo da release.
 4. Responda o chamado com a versão em que a mudança entrou.
 
 ## 5. Instalação pelos colaboradores
 
-- Atualizam pelo botão **Update** do marketplace em Customize (Personalizar) > Plugins. As mudanças valem em tarefas novas.
+- Atualizam por **Verificar atualizações** no menu do marketplace `prestacao-contas-plugin-claude` e pelo botão **Atualizar** na página do Essentjus, na tela **Plugins**. As mudanças valem em tarefas novas.
 - Lembre: o repositório é público. Nada que não possa ser lido por qualquer pessoa pode entrar nele.
 - Não editam os arquivos instalados. Ajustes locais se perdem na próxima versão.

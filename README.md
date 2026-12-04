@@ -25,13 +25,13 @@ O plugin traz instruções (skills). A conexão com o EssentJus é o conector MC
 
 Não é preciso conta no GitHub.
 
-1. No Claude Desktop, abra Customize (Personalizar) > Plugins e escolha **Add marketplace**.
-2. Informe `Grupo-Essent/prestacao-contas-plugin-claude` (ou `https://github.com/Grupo-Essent/prestacao-contas-plugin-claude`).
-3. Instale o plugin **essentjus** que aparece na lista.
+1. No Claude Desktop, abra **Plugins** na barra lateral > **Adicionar** > **Adicionar marketplace** > **Adicionar de um repositório**.
+2. No campo **URL**, informe `Grupo-Essent/prestacao-contas-plugin-claude` e clique em **Sincronizar**. O aviso que oferece sincronização automática pede acesso do GitHub App do Claude ao repositório; pode ser fechado.
+3. Abra o **Essentjus** na tela Plugins e clique em **Adicionar**.
 4. Numa tarefa nova do Cowork, peça "configure o EssentJus" e siga os passos para adicionar o conector com o seu token. Depois peça "teste a conexão com o EssentJus".
-5. Quando a equipe anunciar uma versão nova, abra o marketplace em Customize > Plugins e clique em **Update**.
+5. Quando a equipe anunciar uma versão nova, abra **Plugins**, use **Verificar atualizações** no menu do marketplace `prestacao-contas-plugin-claude` e clique em **Atualizar** na página do Essentjus.
 
-Alternativa sem marketplace: baixe o arquivo `essentjus-<versão>.plugin` da release mais recente e envie em Customize > Plugins.
+Alternativa sem marketplace: baixe o arquivo `essentjus-<versão>.plugin` da release mais recente e envie em **Plugins** > **Adicionar** > **Fazer upload de plugin**.
 
 O plugin funciona no Cowork e no Claude Code; não é usado no Chat. Não edite os arquivos instalados.
 
@@ -50,7 +50,7 @@ gh release create v<versão> dist/essentjus-<versão>.plugin --notes-file <notas
 
 ## Distribuição
 
-- Os colaboradores instalam e atualizam pelo marketplace deste repositório (branch `main`). Cada versão mesclada fica disponível pelo botão **Update**.
+- Os colaboradores instalam e atualizam pelo marketplace deste repositório (branch `main`). Cada versão mesclada fica disponível por **Verificar atualizações** no menu do marketplace e o botão **Atualizar** do plugin. A sincronização automática só funciona com o GitHub App do Claude autorizado no repositório, o que os colaboradores não têm.
 - Cada versão também é publicada como release `v<versão>`, com o arquivo `essentjus-<versão>.plugin` anexado, como alternativa.
 - A `main` é protegida por ruleset: só recebe mudanças por PR. PRs de outros desenvolvedores precisam de 1 aprovação; os mantenedores do plugin (time `mantenedores-plugin-claude`) mesclam os próprios PRs sem aprovação. Push direto, push forçado e exclusão da branch são bloqueados.
 - Plano individual no Claude não tem sincronização pela organização. Se a Essent passar a um plano Team ou Enterprise, a sincronização pela organização exige repositório privado ou interno.
