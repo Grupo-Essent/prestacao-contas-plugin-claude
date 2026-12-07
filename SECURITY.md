@@ -10,14 +10,15 @@ Este repositório é **público para leitura**, para que os colaboradores instal
 | Verificação em duas etapas | Obrigatória na organização, só com métodos seguros (app autenticador, passkey, chave de segurança ou app do GitHub) |
 | Proteção da `main` | Ruleset: mudanças só por pull request. PRs de outros desenvolvedores, inclusive administradores da organização, precisam de 1 aprovação; os mantenedores do plugin (time `mantenedores-plugin-claude`) mesclam os próprios PRs sem aprovação. Push direto, push forçado e exclusão da branch são bloqueados para todos |
 | Varredura de segredos | Ativa, com bloqueio de push (push protection) |
-| Conteúdo do plugin | Somente instruções; não contém token, senha, chave de API, dado de cliente nem script que acesse a API do EssentJus |
+| Conteúdo do plugin | Somente instruções; não contém token, senha, chave de API nem dado de cliente |
+| Comando de conexão (`conector/`) | Único código que acessa o EssentJus. O token é digitado pelo próprio usuário no Terminal ou no Prompt de Comando, conferido com o servidor e guardado no cofre do sistema (Chaves do macOS ou DPAPI do Windows). Nunca vai para arquivo de configuração, linha de comando, conversa ou repositório. Mudanças nesta pasta exigem revisão de um mantenedor |
 
 ## O que nunca pode entrar no repositório
 
 - Token de API do EssentJus, senhas, chaves, cookies ou arquivos `.env`.
 - CPF, CNPJ de pessoa física, dados bancários, valores ou documentos de clientes e candidatos, inclusive em exemplos e mensagens de commit.
 - Ids reais de entidades ou lançamentos usados em testes.
-- Scripts que chamem a API do EssentJus ou leiam o token.
+- Scripts que chamem a API do EssentJus ou leiam o token, exceto o comando oficial de conexão em `conector/`.
 
 Se a varredura de segredos bloquear um push, não force a passagem: remova o dado do commit e fale com um administrador. Como o repositório é público, qualquer segredo enviado deve ser tratado como vazado, mesmo que removido logo em seguida.
 
@@ -33,7 +34,7 @@ Não registre problemas de segurança em pull requests ou comentários: eles sã
 
 | Situação | Ação imediata |
 | --- | --- |
-| Token do EssentJus exposto (chat, print, commit, e-mail) | O dono do token gera um novo em Acesso à API e ao MCP (o anterior deixa de valer) e atualiza o conector |
+| Token do EssentJus exposto (chat, print, commit, e-mail) | O dono do token clica em Gerar novo token na sua página de usuário (o anterior deixa de valer) e roda o comando de conexão de novo |
 | Segredo ou dado pessoal enviado ao repositório | Administrador remove o conteúdo, revoga o segredo na origem e avalia reescrever o histórico |
 | Conta com acesso comprometida ou pessoa que deixou a equipe | Administrador remove o acesso na organização e revisa os últimos PRs e releases |
 | Instrução maliciosa ou indevida no plugin | Não instalar a versão; publicar versão corrigida e avisar os colaboradores |

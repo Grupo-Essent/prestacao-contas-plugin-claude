@@ -1,6 +1,6 @@
 # Manual do Plugin EssentJus no Claude
 
-Instalação e uso · Plugin essentjus 0.3.5 · Atualizado em 04/12/2026
+Instalação e uso · Plugin essentjus 0.4.0 · Atualizado em 07/12/2026
 
 ## O que é o plugin
 
@@ -13,6 +13,7 @@ O plugin funciona no **Cowork**, no Claude Desktop. Ele não é usado nas conver
 - [ ] Claude Desktop instalado e aberto com a sua conta.
 - [ ] Usuário ativo no EssentJus, com acesso às entidades com que você trabalha.
 - [ ] Acesso à sua página de usuário no EssentJus, onde fica o **Token plugin claude** que você vai copiar na etapa de conexão.
+- [ ] Acesso ao **Terminal** (Mac) ou ao **Prompt de Comando** (Windows) para rodar o comando de conexão uma vez.
 
 O token é pessoal. Não use o de outra pessoa e não o envie a ninguém.
 
@@ -43,25 +44,29 @@ A instalação leva cerca de um minuto. Você só precisa do endereço do plugin
 
 **Não conseguiu adicionar pelo endereço?** Peça à equipe o arquivo `essentjus-<versão>.plugin` e, na tela **Plugins**, use **Adicionar > Fazer upload de plugin**. Nesse caso, cada versão nova precisa ser instalada de novo pelo arquivo.
 
-## Conectar ao EssentJus
+## Primeiro uso: conectar ao EssentJus
 
-Depois de instalado, o próprio plugin conduz a conexão. Você só segue o que o Claude mostrar.
+Depois de instalar o plugin, falta ligar o Claude ao seu usuário do EssentJus. Isso é feito uma vez em cada computador, com um comando que o próprio Claude mostra. Não precisa instalar nenhum programa nem ser administrador do computador.
 
-1. No Claude Desktop, abra uma tarefa nova no **Cowork**.
-2. Escreva: **configure o EssentJus**.
-3. Siga os passos que o Claude apresentar. Quando ele pedir o token, abra o EssentJus, clique no seu nome no canto superior direito para abrir a sua página de usuário e clique em **Copiar** ao lado de **Token plugin claude**. Cole no formulário indicado pelo Claude.
-   > **[PRINT img/conectar-token.png]** Tarefa do Cowork com o formulário em que o Claude pede o token, campo vazio. Não capturar nenhum token preenchido.
-4. Quando terminar, abra outra tarefa nova e escreva: **teste a conexão com o EssentJus**. O Claude responde com um trecho da base de conhecimento e a lista das suas entidades.
+1. No Claude Desktop, abra uma tarefa nova no **Cowork** e escreva: **teste a conexão com o EssentJus**.
+2. Na primeira vez, o Claude avisa que falta conectar e mostra o comando do seu sistema. Se ele perguntar, diga se o computador é Mac ou Windows.
+   > **[PRINT img/conectar-1.png]** Tarefa do Cowork com o Claude mostrando o comando de conexão para Mac.
+3. Abra o **Terminal** (Mac: Cmd+Espaço, digite Terminal e tecle Enter) ou o **Prompt de Comando** (Windows: tecla Windows, digite cmd e tecle Enter). Copie o comando que o Claude mostrou, cole e tecle Enter.
+4. Quando aparecer **Token plugin claude:**, copie o token na sua página de usuário do EssentJus (veja abaixo), volte, cole e tecle Enter. No Mac nada aparece enquanto você cola; no Windows aparecem só asteriscos. É proteção.
+   > **[PRINT img/conectar-2.png]** Terminal do Mac com o comando rodando e a pergunta **Token plugin claude:**, sem nada digitado.
+5. Espere a mensagem **Pronto**. Feche o Claude por completo (Mac: Cmd+Q; Windows: botão direito no ícone do Claude perto do relógio > Sair) e abra de novo.
+   > **[PRINT img/conectar-3.png]** Terminal com as linhas terminadas em **ok** e a mensagem **Pronto**.
+6. Numa tarefa nova, escreva de novo: **teste a conexão com o EssentJus**. O Claude responde com um trecho da base de conhecimento e a lista das suas entidades.
 
-A sua página de usuário tem o endereço `app.essentjus.com.br/usuarios/<seu ID>`. Por exemplo, a do usuário de ID 10209 é `app.essentjus.com.br/usuarios/10209`. Use o **Token plugin claude**, e não o Token de Integração.
+A sua página de usuário tem o endereço `app.essentjus.com.br/usuarios/<seu ID>`. Por exemplo, a do usuário de ID 10209 é `app.essentjus.com.br/usuarios/10209`. Clique no seu nome no canto superior direito do EssentJus para abri-la e clique em **Copiar** ao lado de **Token plugin claude**. Use esse token, e não o Token de Integração.
 
 ![Página de usuário no EssentJus com o Token plugin claude destacado. Nome, e-mail e token foram ocultados nesta imagem.](img/token-plugin-claude.png)
 
 Essa página mostra o token por inteiro. Não compartilhe a tela nem tire print dela sem esconder o token.
 
-Cole o token apenas no formulário indicado pelo Claude, nunca na conversa. Se ele aparecer no chat por engano, gere um novo token no EssentJus.
+O token fica guardado no cofre do seu computador (Chaves do macOS ou proteção do Windows), e não na conversa nem em arquivo. Cole o token só no Terminal ou no Prompt de Comando, nunca no chat. Se ele aparecer no chat por engano, gere um novo token no EssentJus e rode o comando de novo.
 
-Você faz a conexão uma vez. Ela continua valendo nas próximas tarefas e nas atualizações do plugin.
+Você faz a conexão uma vez por computador. Ela continua valendo nas próximas tarefas e nas atualizações do plugin. Para trocar o token, peça ao Claude **configure o EssentJus** e rode o comando que ele mostrar.
 
 ## Usar no dia a dia
 
@@ -102,7 +107,10 @@ A versão nova vale nas tarefas abertas depois da atualização. Não edite os a
 | --- | --- |
 | O Essentjus não aparece depois de adicionar o endereço | Confira se colou `Grupo-Essent/prestacao-contas-plugin-claude` sem espaços e use **Verificar atualizações** no menu do marketplace |
 | O Claude diz que não encontra o EssentJus | Na tarefa do Cowork, peça **configure o EssentJus** e siga os passos |
-| Aparece erro de autorização ou 401 | O token mudou ou expirou: copie o **Token plugin claude** atual na sua página de usuário e peça **configure o EssentJus** |
+| Rodei o comando e o Claude continua sem o EssentJus | Feche o Claude por completo (Mac: Cmd+Q; Windows: Sair pelo ícone perto do relógio) e abra de novo |
+| O comando diz que o EssentJus recusou o token | Copie de novo o **Token plugin claude** (não o Token de Integração) e rode o comando outra vez |
+| As ferramentas do EssentJus aparecem duas vezes | Remova o conector essentjus em **Conectores**, se você tinha adicionado antes |
+| Aparece erro de autorização ou 401 | O token mudou ou expirou: peça **configure o EssentJus** e rode o comando com o **Token plugin claude** atual |
 | "Entidade não encontrada" | Seu usuário não tem vínculo com essa entidade: peça ao administrador do EssentJus |
 | Funcionou e parou depois de um tempo | Alguém gerou um token novo para o seu usuário ou a versão do plugin mudou: peça **teste a conexão com o EssentJus** e siga a orientação |
 
