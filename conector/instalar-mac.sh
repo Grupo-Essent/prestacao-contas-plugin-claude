@@ -55,8 +55,10 @@ case "$CODIGO" in
 esac
 
 printf 'Guardando o token nas Chaves do macOS... '
-security add-generic-password -U -s "$SERVICO" -a "$USER" -l "EssentJus (Claude)" \
-  -T /usr/bin/security -w "$TOKEN" >/dev/null 2>&1 \
+# O token vai pela entrada padrão do "security -i", e não pela linha de comando.
+printf 'add-generic-password -U -s "%s" -a "%s" -l "EssentJus (Claude)" -T /usr/bin/security -w "%s"\n' \
+  "$SERVICO" "$USER" "$TOKEN" | security -i >/dev/null 2>&1 || true
+[ "$(security find-generic-password -s "$SERVICO" -a "$USER" -w 2>/dev/null)" = "$TOKEN" ] \
   || falha "Não consegui gravar o token nas Chaves do macOS. Desbloqueie o Mac e rode o comando de novo."
 TOKEN=""
 printf 'ok.\n'
