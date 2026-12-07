@@ -28,7 +28,7 @@ Não é preciso conta no GitHub.
 1. No Claude Desktop, abra **Plugins** na barra lateral > **Adicionar** > **Adicionar marketplace** > **Adicionar de um repositório**.
 2. No campo **URL**, informe `Grupo-Essent/prestacao-contas-plugin-claude` e clique em **Sincronizar**. O aviso que oferece sincronização automática pede acesso do GitHub App do Claude ao repositório; pode ser fechado.
 3. Abra o **Essentjus** na tela Plugins e clique em **Adicionar**.
-4. Numa tarefa nova do Cowork, peça "configure o EssentJus" e siga os passos para adicionar o conector com o seu token. Depois peça "teste a conexão com o EssentJus".
+4. Numa tarefa nova do Cowork, peça "teste a conexão com o EssentJus". No primeiro uso, o Claude mostra o comando de conexão para o Terminal (Mac) ou Prompt de Comando (Windows), que pede o token e registra o EssentJus no Claude Desktop. Os scripts ficam em [`conector/`](conector/).
 5. Quando a equipe anunciar uma versão nova, abra **Plugins**, use **Verificar atualizações** no menu do marketplace `prestacao-contas-plugin-claude` e clique em **Atualizar** na página do Essentjus.
 
 Alternativa sem marketplace: baixe o arquivo `essentjus-<versão>.plugin` da release mais recente e envie em **Plugins** > **Adicionar** > **Fazer upload de plugin**.

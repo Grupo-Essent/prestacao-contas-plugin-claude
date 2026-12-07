@@ -23,22 +23,21 @@ Instruções para o Claude trabalhar com o EssentJus de forma correta e segura. 
 ## Instalação (cada colaborador, uma vez)
 
 1. **Instale o plugin**: no Claude Desktop, abra **Plugins** na barra lateral > **Adicionar** > **Adicionar marketplace** > **Adicionar de um repositório**, informe `Grupo-Essent/prestacao-contas-plugin-claude`, clique em **Sincronizar** e, na página do **Essentjus**, clique em **Adicionar**. O plugin funciona no Cowork e no Claude Code; não é usado no Chat.
-2. **Conecte o EssentJus**: numa tarefa nova do Cowork, peça "configure o EssentJus". O Claude conduz os passos. Resumo:
-   - No EssentJus, clique no seu nome (canto superior direito) para abrir a sua página de usuário e copie o **Token plugin claude**.
-   - Adicione o conector personalizado: nome `essentjus`, URL `https://app.essentjus.com.br/mcp`, Authentication **No sign-in**, header `authorization` com valor `Bearer <seu token>`, marcado como Required.
-3. **Teste**: peça "teste a conexão com o EssentJus".
+2. **Conecte o EssentJus (primeiro uso)**: numa tarefa nova do Cowork, peça "teste a conexão com o EssentJus". O Claude mostra um comando para o Terminal (Mac) ou o Prompt de Comando (Windows). O comando pede o **Token plugin claude** (copiado na sua página de usuário do EssentJus), confere com o servidor, guarda o token no cofre do sistema e registra o EssentJus no Claude Desktop. Depois, feche o Claude por completo e abra de novo.
+3. **Teste**: peça de novo "teste a conexão com o EssentJus".
 
-O plugin não contém token nem senha. Cada pessoa usa o próprio token, que fica guardado no conector da sua conta Claude.
+O plugin não contém token nem senha. Cada pessoa usa o próprio token, que fica nas Chaves do macOS ou protegido pelo Windows (DPAPI), só no seu computador. Para trocar o token, rode o comando de novo.
 
 ## Segurança
 
-- Nunca cole o token no chat, em e-mail, print ou planilha. Se vazar, gere um novo token no EssentJus (o anterior para de valer) e atualize o conector.
+- Nunca cole o token no chat, em e-mail, print ou planilha. Se vazar, gere um novo token no EssentJus (o anterior para de valer) e rode o comando de conexão de novo.
 - O Claude só grava lançamentos depois de mostrar a prévia e receber sua confirmação.
 
 ## Versões
 
 | Versão | Data | Mudanças |
 | --- | --- | --- |
+| 0.4.0 | 07/12/2026 | Conexão pelo comando no Terminal/Prompt de Comando, que pede o token e guarda no cofre do sistema; sem formulário de conector |
 | 0.3.5 | 04/12/2026 | Instruções de instalação e atualização conforme a tela atual do Claude Desktop (Verificar atualizações + Atualizar) |
 | 0.3.4 | 03/12/2026 | Token do plugin = Token plugin claude da página de usuário |
 | 0.3.3 | 03/12/2026 | Instalação e atualização pelo marketplace público do repositório |
